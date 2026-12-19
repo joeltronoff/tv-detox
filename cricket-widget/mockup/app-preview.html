@@ -1,0 +1,170 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1760px;background:#0c0c10;font-family:Inter,sans-serif;font-feature-settings:"tnum";color:#fff;padding:40px}
+h1{font-size:26px;font-weight:600}.sub{color:#8b8b98;font-size:15px;margin:4px 0 26px}
+h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#8b8b98;margin:30px 0 14px;font-weight:600}
+.row{display:flex;gap:28px;align-items:flex-start}
+.cap{font-size:13px;color:#c9c9d6;text-align:center;margin-top:8px;max-width:620px}
+.w{background:#2f2f31;border-radius:30px}
+.wide{width:620px;height:250px;padding:16px 24px;position:relative}.small{width:262px;height:250px;padding:16px}
+.mut{color:#9a9aa0}.dim{color:#c4c4c8}
+.crest{width:42px;height:46px;border-radius:12px;display:inline-block}
+.g{background:#0b7a3b}.e{background:#e8e8ec}.i{background:#1f5fd0}.n{background:#222;border:1px solid #444}.th{background:#97d700}.si{background:#e0409b}.sc{background:#f08a1c}.he{background:#e84d1a}.st{background:#2da84a}.ad{background:#1b5fc4}.re{background:#d4202a}
+.pill{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.06em;padding:6px 12px;border-radius:12px;background:#2f8f2f}
+.pill.a{background:#a8741a}.pill.gr{background:#555}.pill.b{background:#2d62c8}
+/* split widget */
+.half{position:absolute;top:16px;bottom:16px;width:calc(50% - 40px)}
+.half.l{left:24px}.half.r{right:22px}
+.vdiv{position:absolute;left:50%;top:22px;bottom:22px;width:1.5px;background:#4a4a4d}
+.lab{font-size:12px;letter-spacing:.12em;font-weight:700;color:#9a9aa0;text-align:center;margin-bottom:10px}
+.tm{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.tm .c{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#cfcfd4}
+.tm .c .crest{width:30px;height:33px;border-radius:9px}
+.tm .s{font-size:28px;font-weight:700}
+.res{margin-top:12px;text-align:center;font-size:16px;font-weight:700}
+.sm{font-size:13px;color:#9a9aa0;text-align:center;margin-top:4px}
+.vs{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.vs .t{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;color:#cfcfd4}
+.when{text-align:center;font-weight:700;font-size:15px}.when small{display:block;font-size:12px;color:#9a9aa0;font-weight:500;margin-top:3px}
+/* phone */
+.ph{width:400px;height:860px;border-radius:40px;border:8px solid #1d1d22;background:#101014;overflow:hidden;position:relative;flex:none}
+.bar{height:44px;display:flex;justify-content:space-between;padding:14px 22px 0;font-size:13px;color:#cfcfd4}
+.top{padding:6px 18px 10px;display:flex;align-items:center;gap:10px}.top b{font-size:22px;font-weight:700}
+.tabs{display:flex;gap:6px;padding:0 14px;border-bottom:1px solid #26262b}
+.tabs span{padding:10px 12px;font-size:14px;color:#8b8b98;font-weight:600}.tabs .on{color:#fff;border-bottom:3px solid #3fc45a}
+.sec{font-size:12px;letter-spacing:.1em;color:#8b8b98;font-weight:700;padding:16px 18px 8px}
+.card{background:#1c1c20;border-radius:20px;margin:0 14px 10px;padding:14px 16px}
+.live{background:#2f2f31}
+.mrow{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-top:8px}
+.mrow .l{display:flex;align-items:center;gap:10px;font-weight:600}.mrow .l .crest{width:26px;height:28px;border-radius:8px}
+.mrow .r{font-weight:700;font-size:17px}
+.meta{font-size:12px;color:#8b8b98;margin-bottom:2px;display:flex;justify-content:space-between}
+.tg{color:#3fc45a;font-weight:700}
+.nav{position:absolute;bottom:0;left:0;right:0;height:64px;background:#17171b;border-top:1px solid #26262b;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#8b8b98}
+.nav .on{color:#fff;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:#8b8b98;font-weight:600;text-align:right;padding:6px 3px;font-size:11px}th:first-child{text-align:left}
+td{padding:7px 3px;text-align:right;border-top:1px solid #26262b}td:first-child{text-align:left}
+td .o{display:block;font-size:11px;color:#8b8b98;margin-top:1px;font-weight:400}
+td b{font-weight:700}
+.chip{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#3a3a3d;margin-right:4px}
+.c4{background:#3b82f6}.c6{background:#3fc45a}.cw{background:#e5483f}.cx{background:#58d4e6;color:#053}.c0{width:9px;height:9px;background:#6a6a6e;margin:0 9px 0 6px}
+.ov{padding:12px 18px;border-top:1px solid #26262b}
+.ov .h{display:flex;justify-content:space-between;font-size:12px;color:#8b8b98;margin-bottom:8px}
+.ball{display:flex;gap:10px;font-size:13px;line-height:1.4;margin:7px 0;color:#d8d8de}.ball .n{flex:none;width:34px;text-align:center;font-weight:700;color:#8b8b98}
+.hd{background:#2f2f31;margin:0 14px 12px;border-radius:24px;padding:14px 16px}
+.stand td,.stand th{padding:9px 3px}
+.note{font-size:13px;color:#8b8b98;margin-top:26px;max-width:1500px;line-height:1.55}
+</style></head><body>
+<h1>Cricket app and widget – design preview, round 2</h1>
+<div class="sub">Sample data. Placeholder crests – real logos come from the feed. Fold 8 wide, dark theme.</div>
+
+<h2>1 · Widget when no match is on – last result and next match</h2>
+<div class="row">
+ <div><div class="w wide">
+  <div class="half l"><div class="lab">LAST RESULT</div><div class="dim" style="text-align:center;font-size:13px;margin-top:-4px">England vs Australia, 5th T20I</div>
+   <div class="tm"><div class="c"><i class="crest e"></i>ENG</div><div class="s" style="color:#c4c4c8">154</div></div>
+   <div class="tm"><div class="c"><i class="crest g"></i>AUS</div><div class="s">155-4</div></div>
+   <div class="res">Australia won by 6 wickets</div></div>
+  <div class="vdiv"></div>
+  <div class="half r"><div class="lab">NEXT MATCH</div><div class="dim" style="text-align:center;font-size:13px;margin-top:-4px">Australia vs India, 1st Test</div>
+   <div class="vs"><div class="t"><i class="crest g"></i>AUS</div><div class="when">Sat 26 Dec<small>10:30 AM</small><small>Gabba, Brisbane</small><span class="pill gr" style="margin-top:6px;font-size:10px;padding:4px 9px">IN 6D 14H</span></div><div class="t"><i class="crest i"></i>IND</div></div></div>
+ </div><div class="cap">Wide – used whenever nothing is live. Switches to the live layout the moment a match starts.</div></div>
+ <div><div class="w small">
+  <div class="lab" style="margin-bottom:4px">LAST RESULT</div>
+  <div class="tm" style="margin-top:2px"><div class="c" style="font-size:14px"><i class="crest e" style="width:22px;height:24px"></i>ENG</div><div class="s" style="font-size:20px;color:#c4c4c8">154</div></div>
+  <div class="tm" style="margin-top:2px"><div class="c" style="font-size:14px"><i class="crest g" style="width:22px;height:24px"></i>AUS</div><div class="s" style="font-size:20px">155-4</div></div>
+  <div class="sm" style="color:#e9e9ee;font-weight:600">AUS won by 6 wkts</div>
+  <div style="height:1.5px;background:#4a4a4d;margin:10px 0"></div>
+  <div class="lab" style="margin-bottom:4px">NEXT</div>
+  <div class="vs" style="margin-top:2px"><div class="t" style="font-size:13px;flex-direction:row;gap:6px"><i class="crest g" style="width:22px;height:24px"></i>AUS</div><div class="when" style="font-size:13px">Sat 26 Dec · 10:30 AM</div><div class="t" style="font-size:13px;flex-direction:row;gap:6px">IND</div></div>
+  <div class="sm">1st Test · Gabba</div>
+ </div><div class="cap">Small</div></div>
+ <div style="max-width:560px;font-size:14px;line-height:1.6;color:#c4c4c8;padding-top:6px"><b style="color:#fff">How it chooses:</b><br>Last result = the most recent finished Australia or BBL match. Next match = the earliest upcoming Australia or BBL match. If a BBL game sits between, the next one is the BBL game.<br><br>Test series in progress between days show the stumps summary instead.</div>
+</div>
+
+<h2>2 · The app (opens when you tap the widget)</h2>
+<div class="row">
+<!-- Screen 1 home -->
+<div><div class="ph"><div class="bar"><span>9:41</span><span>●●●</span></div>
+ <div class="top"><b>Cricket</b></div>
+ <div class="tabs"><span class="on">Matches</span><span>Australia</span><span>BBL</span><span>Ladder</span></div>
+ <div class="sec">LIVE</div>
+ <div class="card live"><div class="meta"><span>Australia vs New Zealand · 2nd Test</span><span class="tg">● LIVE · Day 3</span></div>
+  <div class="mrow"><div class="l"><i class="crest g"></i>AUS</div><div class="r">226-4 <span class="mut" style="font-size:12px;font-weight:400">77.2 ov</span></div></div>
+  <div class="mrow"><div class="l"><i class="crest n"></i>NZ</div><div class="r">384</div></div>
+  <div class="meta" style="margin-top:10px"><span class="dim">Australia trail by 158 runs</span></div></div>
+ <div class="sec">UPCOMING</div>
+ <div class="card"><div class="meta"><span>Sydney Thunder vs Sydney Sixers · BBL|16 Match 6</span></div>
+  <div class="mrow"><div class="l"><i class="crest th"></i>Thunder</div><div class="mut" style="font-size:13px">Today · 7:15 PM</div></div>
+  <div class="mrow"><div class="l"><i class="crest si"></i>Sixers</div><div class="mut" style="font-size:13px">Sydney Showground</div></div></div>
+ <div class="card"><div class="meta"><span>Australia vs New Zealand · 3rd Test</span></div>
+  <div class="mrow"><div class="l"><i class="crest g"></i>Australia</div><div class="mut" style="font-size:13px">Sat 26 Dec · 10:30 AM</div></div>
+  <div class="mrow"><div class="l"><i class="crest n"></i>New Zealand</div><div class="mut" style="font-size:13px">MCG</div></div></div>
+ <div class="sec">RESULTS</div>
+ <div class="card"><div class="meta"><span>BBL|16 Match 5</span><span>Yesterday</span></div>
+  <div class="mrow"><div class="l"><i class="crest st"></i>Stars</div><div class="r">161-5</div></div>
+  <div class="mrow"><div class="l"><i class="crest ad"></i>Strikers</div><div class="r mut">160-8</div></div>
+  <div class="meta" style="margin-top:8px"><span class="dim">Stars won by 5 wickets</span></div></div>
+ <div class="nav"><span class="on">Matches</span><span>Ladder</span><span>Settings</span></div></div>
+ <div class="cap">Home – live first, then upcoming and results. Tabs filter Australia / BBL.</div></div>
+<!-- Screen 2 scorecard -->
+<div><div class="ph"><div class="bar"><span>9:41</span><span>●●●</span></div>
+ <div class="top"><span>‹</span><b style="font-size:17px">2nd Test · Adelaide Oval</b></div>
+ <div class="hd"><div class="meta"><span class="dim">Day 3 · In play</span><span class="tg">● LIVE</span></div>
+  <div class="mrow"><div class="l"><i class="crest g"></i>AUS</div><div class="r" style="font-size:24px">226-4</div></div>
+  <div class="mrow"><div class="l"><i class="crest n"></i>NZ</div><div class="r" style="font-size:24px">384</div></div>
+  <div class="meta" style="margin-top:10px"><span class="dim">Australia trail by 158 runs · 6 wkts left</span></div></div>
+ <div class="tabs"><span>Summary</span><span class="on">Scorecard</span><span>Commentary</span></div>
+ <div class="sec">AUSTRALIA · 2ND INNINGS</div>
+ <div class="card" style="padding:6px 12px"><table><tr><th>BATTER</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
+  <tr><td>M Renshaw<span class="o">c Mitchell b Smith</span></td><td><b>3</b></td><td>27</td><td>0</td><td>0</td><td>11.1</td></tr>
+  <tr><td>J Clayton<span class="o">lbw b Henry</span></td><td><b>11</b></td><td>48</td><td>1</td><td>0</td><td>22.9</td></tr>
+  <tr><td>S Smith<span class="o">c Latham b Smith</span></td><td><b>42</b></td><td>97</td><td>5</td><td>0</td><td>43.3</td></tr>
+  <tr><td>C Green<span class="o">b Ajaz</span></td><td><b>24</b></td><td>49</td><td>3</td><td>0</td><td>49.0</td></tr>
+  <tr><td><b>T Head ●</b><span class="o">not out</span></td><td><b>129</b></td><td>200</td><td>14</td><td>2</td><td>64.5</td></tr>
+  <tr><td><b>J Inglis</b><span class="o">not out</span></td><td><b>11</b></td><td>43</td><td>1</td><td>0</td><td>25.6</td></tr>
+  <tr><td>Extras<span class="o">b 4 · lb 0 · w 2 · nb 0</span></td><td><b>6</b></td><td colspan="4"></td></tr></table></div>
+ <div class="card" style="font-size:13px;color:#c4c4c8"><b style="color:#fff">Partnership</b> 46 (91) · <b style="color:#fff">Fall of wickets</b> 1-9 · 2-58 · 3-107 · 4-180</div>
+ <div class="sec">NEW ZEALAND BOWLING</div>
+ <div class="card" style="padding:6px 12px"><table><tr><th>BOWLER</th><th>O</th><th>M</th><th>R</th><th>W</th><th>ECO</th></tr>
+  <tr><td>M Henry</td><td>18</td><td>5</td><td>42</td><td><b>1</b></td><td>2.3</td></tr>
+  <tr><td>N Smith</td><td>16</td><td>3</td><td>34</td><td><b>2</b></td><td>2.1</td></tr></table></div>
+ <div class="nav"><span class="on">Matches</span><span>Ladder</span><span>Settings</span></div></div>
+ <div class="cap">Match page – scorecard with innings switcher at the top of each section.</div></div>
+<!-- Screen 3 commentary -->
+<div><div class="ph"><div class="bar"><span>9:41</span><span>●●●</span></div>
+ <div class="top"><span>‹</span><b style="font-size:17px">2nd Test · Adelaide Oval</b></div>
+ <div class="hd"><div class="mrow" style="margin-top:0"><div class="l"><i class="crest g"></i>AUS</div><div class="r" style="font-size:22px">226-4 <span class="mut" style="font-size:12px;font-weight:400">77.3 ov</span></div></div></div>
+ <div class="tabs"><span>Summary</span><span>Scorecard</span><span class="on">Commentary</span></div>
+ <div class="ov"><div class="h"><span><b style="color:#fff">Over 78</b> · Smith to Head, Inglis</span><span>0 runs</span></div>
+  <div style="margin-bottom:8px"><i class="chip c0"></i><i class="chip c0"></i><i class="chip c0"></i></div>
+  <div class="ball"><span class="n">77.3</span><span><b>Smith to Head, no run.</b> Pushed back firmly off the front foot, loud appeal for lbw turned down.</span></div>
+  <div class="ball"><span class="n">77.2</span><span><b>Smith to Head, no run.</b> Defended off the back foot.</span></div>
+  <div class="ball"><span class="n">77.1</span><span><b>Smith to Head, no run.</b> Driven to cover, straight to the fielder.</span></div></div>
+ <div class="ov"><div class="h"><span><b style="color:#fff">Over 77</b> · Henry to Inglis, Head</span><span>5 runs</span></div>
+  <div style="margin-bottom:8px"><i class="chip c0"></i><i class="chip c4">4</i><i class="chip">1</i><i class="chip c0"></i><i class="chip c0"></i><i class="chip c0"></i></div>
+  <div class="ball"><span class="n">76.6</span><span><b>Henry to Inglis, no run.</b> Forward defence.</span></div>
+  <div class="ball"><span class="n">76.4</span><span><b style="color:#3b82f6">FOUR</b> <b>Henry to Head.</b> Worked off the pads to the fence.</span></div></div>
+ <div class="ov"><div class="h"><span><b style="color:#fff">Over 76</b> · Smith to Head</span><span>W · 1 run</span></div>
+  <div style="margin-bottom:8px"><i class="chip cw">W</i><i class="chip c0"></i><i class="chip">1</i></div></div>
+ <div class="nav"><span class="on">Matches</span><span>Ladder</span><span>Settings</span></div></div>
+ <div class="cap">Commentary – ball-by-ball with over summaries (live match only).</div></div>
+<!-- Screen 4 ladder -->
+<div><div class="ph"><div class="bar"><span>9:41</span><span>●●●</span></div>
+ <div class="top"><b>Ladder</b></div>
+ <div class="tabs"><span>Matches</span><span>Australia</span><span class="on">BBL</span><span>Ladder</span></div>
+ <div class="sec">KFC BBL|16</div>
+ <div class="card stand" style="padding:6px 12px"><table><tr><th>TEAM</th><th>P</th><th>W</th><th>L</th><th>NRR</th><th>PTS</th></tr>
+  <tr><td><i class="crest st" style="width:20px;height:22px;border-radius:6px;vertical-align:middle;margin-right:8px"></i>Stars</td><td>2</td><td>2</td><td>0</td><td>+1.12</td><td><b>8</b></td></tr>
+  <tr><td><i class="crest he" style="width:20px;height:22px;border-radius:6px;vertical-align:middle;margin-right:8px"></i>Heat</td><td>2</td><td>1</td><td>1</td><td>+0.42</td><td><b>4</b></td></tr>
+  <tr><td><i class="crest ad" style="width:20px;height:22px;border-radius:6px;vertical-align:middle;margin-right:8px"></i>Strikers</td><td>2</td><td>1</td><td>1</td><td>-0.08</td><td><b>4</b></td></tr>
+  <tr><td><i class="crest th" style="width:20px;height:22px;border-radius:6px;vertical-align:middle;margin-right:8px"></i>Thunder</td><td>1</td><td>0</td><td>1</td><td>-0.9</td><td><b>0</b></td></tr></table></div>
+ <div class="sec">SETTINGS</div>
+ <div class="card" style="font-size:14px"><div style="display:flex;justify-content:space-between;padding:6px 0">Australia men's matches<b class="tg">On</b></div><div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #26262b">Big Bash League<b class="tg">On</b></div><div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #26262b">Live polling (every ~20s)<b class="tg">Allowed</b></div></div>
+ <div class="nav"><span>Matches</span><span class="on">Ladder</span><span>Settings</span></div></div>
+ <div class="cap">BBL ladder, plus a small settings page.</div></div>
+</div>
+<div class="note"><b>Tapping the widget</b> opens the match page for the match shown (or Home when nothing is live). All screens use data from the same free cricket.com.au feed. Player photos, videos and news are left out to keep it light.</div>
+</body></html>
