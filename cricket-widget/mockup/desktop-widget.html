@@ -49,7 +49,7 @@ svg{display:block;overflow:visible}
 <div class=note><b>Real, from the same feed as the phone app</b>
 <ul><li>Which two batters are in, and who is on strike</li><li>The current bowler and their figures</li><li>The last ball's shot: direction and distance (green line) and what it scored</li><li>Score, overs, run rate, chase target, this and last over</li></ul></div>
 <div class=note><b>Not available, so drawn as a template</b>
-<ul><li>The feed does <b>not</b> give where each fielder is standing, so the faint white fielders are a standard field for the situation (powerplay ring, spin, pace, Test), not the captain's actual field.</li><li>Batters and bowler dots sit at their ends of the pitch; the strike end swaps as the over goes on.</li></ul></div>
+<ul><li>The feed does <b>not</b> give where each fielder is standing, so the faint white fielders are a standard field for the situation (spin, pace, Test), not the captain's actual field.</li><li>Batters and bowler dots sit at their ends of the pitch; the strike end swaps as the over goes on.</li></ul></div>
 <div class="note key"><b>Key</b><br><span style="background:#ffb020"></span>Batter (strike end larger)<br><span style="background:#4da3ff"></span>Bowler<br><span style="background:#fff;opacity:.8"></span>Fielder (template)<br><span style="background:#fff;box-shadow:0 0 0 2px #ffb020"></span>Wicketkeeper<br><span style="background:#3fc45a"></span>Last shot</div>
 </div>
 <script>
@@ -60,7 +60,6 @@ function field(){
   const pt=(a,r)=>[cx+Math.sin(a*Math.PI/180)*R*r, cy-Math.cos(a*Math.PI/180)*R*r];
   let s=`<svg width=360 height=330 viewBox="0 0 360 340">
   <ellipse class=ln cx=${cx} cy=${cy} rx=${R} ry=${R} />
-  <ellipse class="ln d" cx=${cx} cy=${cy} rx=${R*.55} ry=${R*.55} />
   <rect class="ln p" x=${cx-5} y=${cy-22} width=10 height=44 rx=1 />
   <line class=ln x1=${cx-9} x2=${cx+9} y1=${cy-22} y2=${cy-22} /><line class=ln x1=${cx-9} x2=${cx+9} y1=${cy+22} y2=${cy+22} />`;
   F.forEach(([a,r])=>{const [x,y]=pt(a,r);s+=`<circle class=fd cx=${x} cy=${y} r=4.2 />`});
