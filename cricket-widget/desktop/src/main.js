@@ -5,13 +5,41 @@ const path = require('node:path');
 const { Poller } = require('./poller');
 
 const BASE_W = 380, BASE_H = 580;
-const DEFAULTS = { x: null, y: null, scale: 1, locked: false, ink: 'white', visible: true, startWithWindows: false };
+const DEFAULTS = { x: null, y: null, scale: 1, locked: false, ink: 'white', visible: true, startWithWindows: false, onTop: true };
 let settings = { ...DEFAULTS };
-let win, tray, poller, lastState = null;
+let win, tray, poller, lastState = null, bottomTimer = null, setPos = null;
 const file = () => path.join(app.getPath('userData'), 'settings.json');
 
 function load() { try { settings = { ...DEFAULTS, ...JSON.parse(fs.readFileSync(file(), 'utf8')) }; } catch { /* first run */ } }
 function save() { try { fs.writeFileSync(file(), JSON.stringify(settings)); } catch { /* ignore */ } }
+
+// "Desktop only" mode: Electron cannot embed a window in the wallpaper layer, so the window is kept at the very
+// bottom of the normal window stack (above the wallpaper, below every app) with a native SetWindowPos call.
+function sendToBottom() {
+  if (process.platform !== 'win32' || !win || win.isDestroyed()) return;
+  try {
+    if (!setPos) {
+      const koffi = require('koffi');
+      setPos = koffi.load('user32.dll').func('bool __stdcall SetWindowPos(intptr_t hWnd, intptr_t after, int x, int y, int cx, int cy, uint flags)');
+    }
+    const hwnd = win.getNativeWindowHandle().readBigInt64LE();
+    // HWND_BOTTOM = 1; SWP_NOSIZE|SWP_NOMOVE|SWP_NOACTIVATE = 0x13
+    setPos(hwnd, 1, 0, 0, 0, 0, 0x13);
+  } catch (e) { /* fall back to a plain non-topmost window */ }
+}
+
+function applyLayer() {
+  if (!win) return;
+  clearInterval(bottomTimer);
+  if (settings.onTop) {
+    win.setAlwaysOnTop(true, 'screen-saver');
+  } else {
+    win.setAlwaysOnTop(false);
+    sendToBottom();
+    bottomTimer = setInterval(sendToBottom, 1500);
+  }
+  buildMenu();
+}
 
 function applyLock() {
   if (!win) return;
@@ -39,10 +67,9 @@ function createWindow() {
     alwaysOnTop: true, show: false, backgroundColor: '#00000000',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
-  win.setAlwaysOnTop(true, 'screen-saver');
   win.setVisibleOnAllWorkspaces(true);
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
-  win.webContents.on('did-finish-load', () => { applyScale(); applyLock(); if (settings.visible) win.showInactive(); });
+  win.webContents.on('did-finish-load', () => { applyScale(); applyLock(); applyLayer(); if (settings.visible) win.showInactive(); });
   win.on('moved', () => { const [x, y] = win.getPosition(); settings.x = x; settings.y = y; save(); });
 }
 
@@ -53,6 +80,10 @@ function buildMenu() {
     { label: settings.locked ? 'Locked (click-through)' : 'Unlocked (drag to move)', enabled: false },
     { label: 'Lock in place   Ctrl+Alt+L', type: 'checkbox', checked: settings.locked, click: toggleLock },
     { label: 'Show widget   Ctrl+Alt+H', type: 'checkbox', checked: settings.visible, click: toggleVisible },
+    { label: 'Show', submenu: [
+      { label: 'On top of other apps', type: 'radio', checked: settings.onTop, click: () => { settings.onTop = true; save(); applyLayer(); } },
+      { label: 'On the desktop only (behind apps)', type: 'radio', checked: !settings.onTop, click: () => { settings.onTop = false; save(); applyLayer(); } },
+    ] },
     { type: 'separator' },
     { label: 'Size', submenu: [scale('Small', 0.8), scale('Medium', 1), scale('Large', 1.25), scale('Extra large', 1.5)] },
     { label: 'Line colour', submenu: [
