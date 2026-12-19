@@ -2,6 +2,7 @@ package au.cricketwidget
 
 import android.content.Context
 import cricketwidget.core.MatchState
+import cricketwidget.core.MatchSummary
 import cricketwidget.core.Persist
 
 /** The last known match state, so widgets can redraw instantly without the network. */
@@ -14,6 +15,13 @@ object Store {
     fun save(c: Context, s: MatchState) {
         prefs(c).edit().putString("state", Persist.toJson(s)).apply()
     }
+
+    fun saveExtras(c: Context, last: MatchSummary?, next: MatchSummary?) {
+        prefs(c).edit().putString("lastResult", Persist.listToJson(listOfNotNull(last))).putString("nextUp", Persist.listToJson(listOfNotNull(next))).apply()
+    }
+
+    fun last(c: Context): MatchSummary? = prefs(c).getString("lastResult", null)?.let(Persist::listFromJson)?.firstOrNull()
+    fun next(c: Context): MatchSummary? = prefs(c).getString("nextUp", null)?.let(Persist::listFromJson)?.firstOrNull()
 
     fun setLastRun(c: Context, atMillis: Long, ok: Boolean, note: String) {
         prefs(c).edit().putLong("lastRun", atMillis).putBoolean("lastOk", ok).putString("note", note).apply()

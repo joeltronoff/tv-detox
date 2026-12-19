@@ -15,6 +15,10 @@ object Updater {
         val prev = Store.load(c)
         return try {
             val result = CricketRepository({ Http.get(it) }).refresh(prev, screenOn)
+            if (result.last != null || result.next != null) {
+                Store.saveExtras(c, result.last, result.next)
+                Logos.prefetch(c, listOfNotNull(result.last, result.next).flatMap { listOf(it.home, it.away) })
+            }
             result.state?.let {
                 Store.save(c, it)
                 Logos.prefetch(c, listOf(it.match.home, it.match.away))

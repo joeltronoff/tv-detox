@@ -53,6 +53,8 @@ object WidgetUpdater {
 
     fun update(c: Context, m: AppWidgetManager, ids: IntArray, kind: Kind) {
         val state = Store.load(c)
+        val last = Store.last(c)
+        val next = Store.next(c)
         val density = c.resources.displayMetrics.density
         val landscape = c.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         for (id in ids) {
@@ -62,7 +64,7 @@ object WidgetUpdater {
             val h = (if (landscape) o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT) else o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)).takeIf { it > 0 } ?: 140
             var scale = density
             if (w * scale * h * scale > MAX_PIXELS) scale = kotlin.math.sqrt(MAX_PIXELS / (w.toFloat() * h)).coerceAtLeast(1f)
-            val bmp = Renderer.render(c, state, w, h, scale, kind) { team: Team -> Logos.get(c, team) }
+            val bmp = Renderer.render(c, state, w, h, scale, kind, last = last, next = next) { team: Team -> Logos.get(c, team) }
             val views = RemoteViews(c.packageName, R.layout.widget_image)
             views.setImageViewBitmap(R.id.widget_image, bmp)
             val open = PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)

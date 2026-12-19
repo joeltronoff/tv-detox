@@ -38,7 +38,8 @@ object Renderer {
 
     fun render(
         c: Context, state: MatchState?, wDp: Int, hDp: Int, scale: Float, kind: Kind,
-        now: Long = System.currentTimeMillis(), logo: (Team) -> Bitmap?,
+        now: Long = System.currentTimeMillis(),
+        last: MatchSummary? = null, next: MatchSummary? = null, logo: (Team) -> Bitmap?,
     ): Bitmap {
         val wPx = (wDp * scale).toInt().coerceAtLeast(2)
         val hPx = (hDp * scale).toInt().coerceAtLeast(2)
@@ -51,6 +52,16 @@ object Renderer {
         r.fill.color = CARD
         canvas.drawRoundRect(RectF(0f, 0f, wPx.toFloat(), hPx.toFloat()), radius, radius, r.fill)
 
+        val inPlay = state != null && (state.match.phase == Phase.LIVE || state.match.phase == Phase.BREAK)
+        if (!inPlay && (last != null || next != null)) {
+            val minWs = if (kind == Kind.WIDE) 560f else 236f
+            val minHs = if (kind == Kind.WIDE) 262f else 236f
+            val ss = min(wPx / minWs, hPx / minHs)
+            canvas.save(); canvas.scale(ss, ss)
+            if (kind == Kind.WIDE) r.splitWide(last, next, wPx / ss, hPx / ss) else r.splitSmall(last, next, wPx / ss, hPx / ss)
+            canvas.restore()
+            return bmp
+        }
         if (state == null) {
             r.message(canvas, wPx / 2f, hPx / 2f, "Looking for matches\u2026", wPx * 0.8f, min(wPx, hPx) * 0.09f)
             return bmp
@@ -330,6 +341,83 @@ object Renderer {
                 val txt = nonLiveText(m)
                 wrapped(txt, wd / 2, divY + 14f, wd - pad * 2, if (m.phase == Phase.COMPLETE) 20f else 17f, if (m.phase == Phase.COMPLETE) 700 else 400, if (m.phase == Phase.COMPLETE) WHITE else TEXT_DIM, 2)
             }
+        }
+
+
+        // ------------------------------------------------------------------ last result | next match
+
+        private fun label(s: String, cx: Float, y: Float, size: Float) {
+            val p = style(size, 700, TEXT_MUTED, Paint.Align.CENTER); p.letterSpacing = 0.14f
+            cv.drawText(s, cx, y, p); p.letterSpacing = 0f
+        }
+
+        private fun dateText(m: MatchSummary): String =
+            java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", java.util.Locale.getDefault())
+                .format(java.time.Instant.ofEpochMilli(m.startMillis).atZone(ZoneId.systemDefault()))
+
+        private fun timeText(m: MatchSummary): String =
+            java.time.format.DateTimeFormatter.ofPattern("h:mm a", java.util.Locale.getDefault())
+                .format(java.time.Instant.ofEpochMilli(m.startMillis).atZone(ZoneId.systemDefault()))
+
+        private fun resultRow(m: MatchSummary, t: Team, x0: Float, x1: Float, cy: Float, logoSz: Float, codeSz: Float, scoreSz: Float) {
+            logoOrBadge(t, x0 + logoSz / 2, cy - logoSz / 2, logoSz, logoSz)
+            val score = Display.score(m, t.id).ifBlank { "\u2013" }
+            val sw = fit(score, x1, cy + scoreSz * 0.36f, scoreSz, 700, WHITE, Paint.Align.RIGHT, (x1 - x0) * 0.62f, scoreSz * 0.5f)
+            fit(t.code, x0 + logoSz + 10f, cy + codeSz * 0.36f, codeSz, 600, 0xFFCFCFD4.toInt(), Paint.Align.LEFT, (x1 - x0) - logoSz - sw - 18f, codeSz * 0.6f)
+        }
+
+        fun splitWide(last: MatchSummary?, next: MatchSummary?, wd: Float, hd: Float) {
+            val half = wd / 2f
+            val pad = 24f
+            fill.color = DIVIDER
+            cv.drawRect(half - 0.75f, 26f, half + 0.75f, hd - 26f, fill)
+            if (last != null) {
+                label("LAST RESULT", half / 2f, 36f, 13f)
+                fit(last.title, half / 2f, 60f, 15f, 400, TEXT_DIM, Paint.Align.CENTER, half - pad * 2, 10f)
+                resultRow(last, last.home, pad, half - pad, 100f, 36f, 22f, 36f)
+                resultRow(last, last.away, pad, half - pad, 150f, 36f, 22f, 36f)
+                wrapped(last.resultText.ifBlank { last.statusText }, half / 2f, hd - 72f, half - pad * 2, 18f, 700, WHITE, 2)
+            } else message(cv, half / 2f, hd / 2f, "No recent result", half - pad * 2, 16f)
+            if (next != null) {
+                val cx = half + half / 2f
+                label("NEXT MATCH", cx, 36f, 13f)
+                fit(next.title, cx, 60f, 15f, 400, TEXT_DIM, Paint.Align.CENTER, half - pad * 2, 10f)
+                val lx = half + pad + 24f; val rx = wd - pad - 24f
+                logoOrBadge(next.home, lx, 84f, 46f, 50f)
+                logoOrBadge(next.away, rx, 84f, 46f, 50f)
+                fit(next.home.code, lx, 158f, 18f, 600, 0xFFCFCFD4.toInt(), Paint.Align.CENTER, 64f)
+                fit(next.away.code, rx, 158f, 18f, 600, 0xFFCFCFD4.toInt(), Paint.Align.CENTER, 64f)
+                val mid = half - 60f - 0f
+                val mw = (rx - lx) - 70f
+                fit(dateText(next), cx, 104f, 20f, 700, WHITE, Paint.Align.CENTER, mw, 12f)
+                fit(timeText(next), cx, 126f, 16f, 400, TEXT_DIM, Paint.Align.CENTER, mw, 11f)
+                fit(next.venue.substringBefore(',').ifBlank { next.venue }, cx, 146f, 14f, 400, TEXT_MUTED, Paint.Align.CENTER, mw, 9f)
+                val cd = Display.countdown(next, now)
+                if (cd.isNotBlank()) pill(cd.uppercase(), cx, 172f, 0xFF4A4A4E.toInt(), 12f, 24f)
+            } else message(cv, half + half / 2f, hd / 2f, "No upcoming match", half - pad * 2, 16f)
+        }
+
+        fun splitSmall(last: MatchSummary?, next: MatchSummary?, wd: Float, hd: Float) {
+            val pad = 16f
+            if (last != null) {
+                label("LAST RESULT", wd / 2f, 22f, 10f)
+                resultRow(last, last.home, pad, wd - pad, 48f, 22f, 15f, 21f)
+                resultRow(last, last.away, pad, wd - pad, 78f, 22f, 15f, 21f)
+                fit(last.resultText.ifBlank { last.statusText }, wd / 2f, 108f, 13f, 700, WHITE, Paint.Align.CENTER, wd - pad * 2, 9f)
+            }
+            fill.color = DIVIDER
+            cv.drawRect(pad, 120f, wd - pad, 121.5f, fill)
+            if (next != null) {
+                label("NEXT", wd / 2f, 140f, 10f)
+                val lx = pad + 16f; val rx = wd - pad - 16f
+                logoOrBadge(next.home, lx, 150f, 30f, 33f)
+                logoOrBadge(next.away, rx, 150f, 30f, 33f)
+                fit(next.home.code, lx, 202f, 14f, 600, 0xFFCFCFD4.toInt(), Paint.Align.CENTER, 44f, 9f)
+                fit(next.away.code, rx, 202f, 14f, 600, 0xFFCFCFD4.toInt(), Paint.Align.CENTER, 44f, 9f)
+                val mw = (rx - lx) - 50f
+                fit(dateText(next), wd / 2f, 166f, 15f, 700, WHITE, Paint.Align.CENTER, mw, 9f)
+                fit(timeText(next), wd / 2f, 186f, 13f, 400, TEXT_DIM, Paint.Align.CENTER, mw, 9f)
+            } else message(cv, wd / 2f, 170f, "No upcoming match", wd - pad * 2, 14f)
         }
 
         // ------------------------------------------------------------------ small

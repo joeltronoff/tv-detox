@@ -110,10 +110,20 @@ class PreviewTest {
     fun renderAllStatesAndWritePreviews() {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         val scale = 2.5f
-        val rendered = cases.map { (name, state, spec) ->
+        val rendered0 = cases.map { (name, state, spec) ->
             val (kind, size) = spec
             name to Renderer.render(ctx, state, size.first, size.second, scale, kind, now) { logo(it) }
         }
+        val doneM = (cases.first { it.first == "wide_result" }.second).match
+        val upM = (cases.first { it.first == "wide_upcoming" }.second).match.copy(innings = emptyList())
+        val extra = listOf(
+            Triple("wide_split", Kind.WIDE, 320 to 150),
+            Triple("wide_split_short", Kind.WIDE, 300 to 110),
+            Triple("small_split", Kind.SMALL, 150 to 150),
+        ).map { (name, kind, size) ->
+            name to Renderer.render(ctx, null, size.first, size.second, scale, kind, now, doneM, upM) { logo(it) }
+        } + listOf("wide_split_no_next" to Renderer.render(ctx, null, 320, 150, scale, Kind.WIDE, now, doneM, null) { logo(it) })
+        val rendered = rendered0 + extra
         val dir = File("build/previews").apply { mkdirs() }
         val cols = 2
         val cell = 24
