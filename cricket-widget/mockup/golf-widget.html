@@ -1,0 +1,123 @@
+<!doctype html><meta charset=utf-8><title>Golf widget – design preview</title>
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#0f1115;color:#e8e8ec;padding:34px 40px;width:1500px}
+h1{font-size:26px;font-weight:700}.sub{color:#9aa0aa;font-size:14px;margin:6px 0 22px;line-height:1.5}
+h2{font-size:12px;letter-spacing:.14em;color:#8b91a0;font-weight:700;margin:26px 0 12px}
+.row{display:flex;gap:22px;align-items:flex-start}
+.card{width:380px;background:#1c1c1e;border-radius:22px;padding:18px;box-shadow:0 0 0 1px #2a2d35}
+.card h3{font-size:18px;font-weight:700;margin-bottom:4px}.card .s{color:#9aa0aa;font-size:12.5px;margin-bottom:12px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#2c2c2e;margin-bottom:8px;font-size:14px}
+.it b{font-weight:600}.it small{color:#9aa0aa;display:block;font-size:11.5px;margin-top:2px}.it .r{margin-left:auto;text-align:right}
+.live{display:inline-block;background:#30d158;color:#000;font-size:10.5px;font-weight:700;border-radius:20px;padding:2px 8px;margin-left:6px}
+.sel{outline:2px solid #3b82f6}
+.pos{width:34px;font-weight:700;color:#9aa0aa}
+.search{background:#2c2c2e;border-radius:30px;padding:10px 16px;color:#8b91a0;font-size:13.5px;margin-bottom:10px}
+.btn{display:inline-block;background:#fff;color:#000;border-radius:30px;padding:8px 16px;font-size:13px;font-weight:700;margin-top:6px}
+.stage{position:relative;width:440px;height:760px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #2a2d35}
+.bg1{background:radial-gradient(900px 700px at 20% 10%,#2c5aa0,#16264a 55%,#0b1020)}
+.bg2{background:linear-gradient(135deg,#f3efe6,#d9e3ee)}
+.fake{position:absolute;inset:0;padding:22px;opacity:.85}
+.bg2 .fake{color:#3b3b3b}.fake i{display:block;height:9px;border-radius:5px;background:currentColor;opacity:.16;margin:8px 0}
+.w{position:absolute;left:40px;top:26px;width:360px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.45)}
+.bg2 .w{color:#111;text-shadow:0 0 2px #fff,0 0 6px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.7)}
+svg{display:block;overflow:visible}
+.ln{fill:none;stroke:#fff;stroke-width:1.6;opacity:.9;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9))}
+.bg2 .ln{stroke:#111}
+.fw{fill:none;stroke:#fff;stroke-width:1.2;opacity:.5;stroke-dasharray:3 5}.bg2 .fw{stroke:#111}
+.grn{fill:rgba(255,255,255,.08);stroke:#fff;stroke-width:1.5;opacity:.9}.bg2 .grn{fill:rgba(0,0,0,.06);stroke:#111}
+.sh{fill:none;stroke:#ffd23f;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
+.sh.put{stroke:#4da3ff}
+.dot{fill:#ffd23f;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.ball{fill:#fff;stroke:#ffd23f;stroke-width:2.4}
+.pulse{fill:none;stroke:#fff;stroke-width:1.4;opacity:.7}
+.lab{font-size:10.5px;font-weight:600;fill:currentColor;paint-order:stroke;stroke:rgba(0,0,0,.75);stroke-width:2.6px;stroke-linejoin:round}
+.bg2 .lab{stroke:rgba(255,255,255,.9)}
+.pin{fill:#ff5a4e}
+.hd{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:13px;letter-spacing:.03em}
+.hd small{font-weight:500;font-size:11.5px;opacity:.9}
+.big{font-size:26px;font-weight:800;margin-top:6px;display:flex;align-items:baseline;gap:8px}.big span{font-size:12px;font-weight:500;opacity:.9}
+.line{font-size:12.5px;font-weight:500;margin-top:5px;display:flex;justify-content:space-between}.line b{font-weight:700}
+.shots div{font-size:12.5px;margin-top:3px;display:flex;gap:8px}.shots em{font-style:normal;font-weight:800;color:#ffd23f;width:14px}.bg2 .shots em{color:#b07a00}
+.chips{display:flex;gap:4px;margin-top:9px}
+.c{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;text-shadow:none}
+.cp{background:#48484a}.cb{background:#3b82f6}.ce{background:#3fc45a}.cx{background:#e5483f}.cn{background:none;border:1.5px solid currentColor;opacity:.5}.cc{background:#ffd23f;color:#000}
+.note{width:380px;font-size:13px;line-height:1.6;color:#b8bcc6}.note b{color:#fff}.note li{margin:7px 0 7px 18px}
+.tag{font-size:11px;color:#8b91a0;margin-top:8px}
+</style>
+<h1>Golf widget – design preview</h1>
+<div class=sub>Shot lines and hole numbers below are <b>real data</b> (Cameron Young, THE PLAYERS 2026, round 1, replayed). Leaderboard rows are sample. Same transparent, click-through / draggable overlay as the cricket field widget.</div>
+
+<h2>1 · PICK WHAT TO WATCH (a normal small window, only shown when choosing)</h2>
+<div class=row>
+ <div class=card><h3>Tournaments</h3><div class=s>Everything in play right now, then recent</div>
+  <div class="it sel"><div><b>THE PLAYERS Championship</b><span class=live>LIVE</span><small>TPC Sawgrass · Round 2 · shot tracking on</small></div></div>
+  <div class=it><div><b>Cognizant Classic</b><small>Starts Thu · PGA National</small></div></div>
+  <div class=it><div><b>Sony Open in Hawaii</b><small>Finished · shot tracking on</small></div></div>
+  <div class=it><div><b>The Masters</b><small>Finished · no shot tracking published</small></div></div></div>
+ <div class=card><h3>Pick a player</h3><div class=s>THE PLAYERS · Round 2 · live leaderboard</div>
+  <div class=search>Search players…</div>
+  <div class="it sel"><div class=pos>T1</div><div><b>Cameron Young</b><small>Thru 10 · Today -3</small></div><div class=r><b>-13</b></div></div>
+  <div class=it><div class=pos>T1</div><div><b>Scottie Scheffler</b><small>Thru 14 · Today -1</small></div><div class=r><b>-13</b></div></div>
+  <div class=it><div class=pos>3</div><div><b>Rory McIlroy</b><small>Thru 7 · Today E</small></div><div class=r><b>-11</b></div></div>
+  <div class=it><div class=pos>4</div><div><b>Xander Schauffele</b><small>Not started · 1:42 PM</small></div><div class=r><b>-10</b></div></div>
+  <div class=btn>Follow Cameron Young</div></div>
+ <div class=note><b>How picking works</b><ul>
+  <li>The app lists the tournaments that are in play, with live ones first.</li>
+  <li>You pick a player from the live leaderboard (searchable) and the widget follows them for the rest of the day.</li>
+  <li>When their round ends it can switch to their next round, or you can pick someone else from the tray menu.</li>
+  <li>Tournaments without shot tracking say so, and fall back to a hole-by-hole score view.</li></ul></div>
+</div>
+
+<h2>2 · THE LIVE WIDGET: THE HOLE THEY ARE ON, WITH EACH SHOT DRAWN</h2>
+<div class=row id=stages></div>
+
+<h2>3 · WHAT IS REAL AND WHAT IS NOT</h2>
+<div class=row>
+ <div class=note><b>Real, from PGA Tour's shot tracking</b><ul><li>Every shot's start and end point on the hole, in order</li><li>Distance of each shot and distance left to the pin</li><li>Tee, pin and fairway-centre positions, par and yardage</li><li>Score for each hole, thru, position and total</li></ul></div>
+ <div class=note><b>Drawn, not measured</b><ul><li>The fairway outline and green are a simple sketch built from the tee, fairway centre and pin: bunkers, water and trees are not in the data, so they are not drawn.</li><li>Shot lines are straight lines between tracked points (no ball flight curve).</li></ul></div>
+ <div class=note><b>Not yet known</b><ul><li>How soon a shot appears after it is hit during a live round: this needs a live round to measure.</li><li>Only events with shot tracking are covered.</li></ul></div>
+</div>
+<script>
+const H=[{"hole": 10, "par": 4, "yds": 406, "score": "4", "status": "PAR", "tee": [0.43, 0.7888], "pin": [0.4341, 0.1112], "shots": [{"n": 1, "txt": "260 yds to left bunker, 135 yds to hole", "dist": "260 yds", "rem": "135 yds", "from": [0.43, 0.7888], "to": [0.5201, 0.3393]}, {"n": 2, "txt": "137 yds to left green, 10 ft 10 in. to hole", "dist": "137 yds", "rem": "10 ft 10 in.", "from": [0.5201, 0.3393], "to": [0.4387, 0.1055]}, {"n": 3, "txt": "Putt 12 ft 4 in., 14 in. to hole", "dist": "12 ft 4 in.", "rem": "14 in", "from": [0.4387, 0.1055], "to": [0.4334, 0.1119]}, {"n": 4, "txt": "In the hole", "dist": "14 in", "rem": "", "from": [0.4334, 0.1119], "to": [0.4341, 0.1112]}]}, {"hole": 11, "par": 5, "yds": 565, "score": "5", "status": "PAR", "tee": [0.4245, 0.8193], "pin": [0.4973, 0.0848], "shots": [{"n": 1, "txt": "285 yds to left rough, 265 yds to hole", "dist": "285 yds", "rem": "265 yds", "from": [0.4245, 0.8193], "to": [0.5013, 0.4407]}, {"n": 2, "txt": "118 yds to left bunker, 152 yds to hole", "dist": "118 yds", "rem": "152 yds", "from": [0.5013, 0.4407], "to": [0.5496, 0.2858]}, {"n": 3, "txt": "146 yds to right green, 27 ft 11 in. to hole", "dist": "146 yds", "rem": "27 ft 11 in.", "from": [0.5496, 0.2858], "to": [0.4862, 0.095]}, {"n": 4, "txt": "Putt 26 ft 8 in., 20 in. to hole", "dist": "26 ft 8 in.", "rem": "20 in", "from": [0.4862, 0.095], "to": [0.496, 0.085]}, {"n": 5, "txt": "In the hole", "dist": "20 in", "rem": "", "from": [0.496, 0.085], "to": [0.4973, 0.0848]}]}, {"hole": 12, "par": 4, "yds": 373, "score": "4", "status": "PAR", "tee": [0.4582, 0.7857], "pin": [0.4755, 0.0911], "shots": [{"n": 1, "txt": "229 yds to right fairway, 145 yds to hole", "dist": "229 yds", "rem": "145 yds", "from": [0.4582, 0.7857], "to": [0.5658, 0.3592]}, {"n": 2, "txt": "136 yds to right green, 27 ft 8 in. to hole", "dist": "136 yds", "rem": "27 ft 8 in.", "from": [0.5658, 0.3592], "to": [0.4772, 0.1087]}, {"n": 3, "txt": "Putt 25 ft 9 in., 2 ft 2 in. to hole", "dist": "25 ft 9 in.", "rem": "2 ft 2 in.", "from": [0.4772, 0.1087], "to": [0.4747, 0.0925]}, {"n": 4, "txt": "In the hole", "dist": "2 ft 2 in.", "rem": "", "from": [0.4747, 0.0925], "to": [0.4755, 0.0911]}]}];
+const hole=H[0];
+function sketch(h,upto){
+  const W=300,Hh=330,px=(p)=>[p[0]*W+30,p[1]*Hh+10]; // normalised hole frame -> svg
+  const t=px(h.tee),p=px(h.pin),m=[(t[0]+p[0])/2+14,(t[1]+p[1])/2];
+  let s=`<svg width=360 height=${Hh+40} viewBox="0 0 360 ${Hh+40}">`;
+  // fairway: ribbon around tee->mid->pin
+  const w=34;
+  s+=`<path class=fw d="M${t[0]-10} ${t[1]-6} C${t[0]-w} ${t[1]-80} ${m[0]-w} ${m[1]+40} ${p[0]-26} ${p[1]+34} M${t[0]+10} ${t[1]-6} C${t[0]+w} ${t[1]-80} ${m[0]+w} ${m[1]+40} ${p[0]+26} ${p[1]+34}"/>`;
+  s+=`<ellipse class=grn cx=${p[0]} cy=${p[1]} rx=30 ry=24 />`;
+  s+=`<rect class=ln x=${t[0]-9} y=${t[1]+2} width=18 height=9 rx=2 />`;
+  s+=`<line class=ln x1=${p[0]} y1=${p[1]} x2=${p[0]} y2=${p[1]-26} /><path class=pin d="M${p[0]} ${p[1]-26} l14 5 l-14 5z"/><circle cx=${p[0]} cy=${p[1]} r=2.6 fill=currentColor />`;
+  h.shots.slice(0,upto).forEach((sh,i)=>{
+    const a=px(sh.from),b=px(sh.to),put=/putt/i.test(sh.txt)||/in the hole/i.test(sh.txt);
+    if(Math.hypot(a[0]-b[0],a[1]-b[1])<3) return;
+    s+=`<line class="sh ${put?'put':''}" x1=${a[0]} y1=${a[1]} x2=${b[0]} y2=${b[1]} />`;
+    s+=`<circle class=dot cx=${a[0]} cy=${a[1]} r=4 />`;
+    const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+    s+=`<text class=lab x=${mx+10} y=${my} >${sh.dist}</text>`;
+  });
+  // current ball position
+  const last=h.shots[upto-1], b=px(last.to);
+  s+=`<circle class=pulse cx=${b[0]} cy=${b[1]} r=11 /><circle class=ball cx=${b[0]} cy=${b[1]} r=5 />`;
+  s+=`<text class=lab x=${t[0]+16} y=${t[1]+10}>Tee</text><text class=lab x=${p[0]+36} y=${p[1]+4}>10 · Par 4 · 406 yds</text>`;
+  return s+'</svg>';
+}
+function stats(h,upto){
+ const sh=h.shots.slice(0,upto).map(s=>`<div><em>${s.n}</em><span>${s.dist} \u2192 ${s.rem||'holed'}</span></div>`).join('');
+ const chips=[...Array(18)].map((_,i)=>{const n=((9+i)%18)+1; if(i<0)return''; return i<0?'':i==0?`<div class="c cc">${n}</div>`:i<1?'':`<div class="c cn">${n}</div>`}).join('');
+ const played=`<div class="c cp">4</div>`;
+ return `<div class=hd><div>CAMERON YOUNG</div><small>THE PLAYERS · R1</small></div>
+ <div class=big>T1 \u00B7 -13 <span>thru 10 \u00B7 today E</span></div>
+ <div class=line><span>Hole <b>10</b> \u00B7 Par 4 \u00B7 406 yds</span><span>Shot <b>${upto+1}</b> next</span></div>
+ <div class=shots>${sh}</div>
+ <div class=chips>${[10,11,12,13,14,15,16,17,18,1].map((n,i)=>i==0?`<div class="c cc">${n}</div>`:`<div class="c cn">${n}</div>`).join('')}</div>
+ <div class=tag style="color:inherit;opacity:.7">hole chips fill in as each hole is finished (birdie green, par grey, bogey red)</div>`;
+}
+const fake={bg1:'',bg2:'<i style="width:80%"></i><i style="width:92%"></i><i style="width:60%"></i><i style="width:88%"></i><i style="width:70%"></i><i style="width:95%"></i><i style="width:50%"></i><i style="width:84%"></i>'};
+document.getElementById('stages').innerHTML=['bg1','bg2'].map((b,i)=>`<div class="stage ${b}"><div class=fake>${fake[b]}</div><div class=w>${sketch(hole,2)}${stats(hole,2)}</div></div>`).join('')+
+`<div class=note><b>What you see</b><ul><li>The hole they are on, tee at the bottom and pin at the top, with a flag.</li><li>Each tracked shot is drawn as it is hit: yellow for full shots, blue for putts, with its distance.</li><li>A pulsing ring marks where the ball is now.</li><li>Under the hole: position, total, thru, the shot list for this hole, and a row of hole chips.</li><li>When they finish the hole it holds the full hole for a few seconds, then moves to the next.</li></ul><div class=tag>Lines and text flip between white and black (tray option), exactly like the cricket widget. Desktop only for now; an Android widget would work the same way.</div></div>`;
+</script>
