@@ -1,0 +1,115 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1500px;background:#0c0c10;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#fff;padding:40px}
+h1{font-size:26px;font-weight:600;margin-bottom:4px}.sub{color:#8b8b98;font-size:15px;margin-bottom:28px}
+h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#8b8b98;margin:34px 0 14px;font-weight:600}
+.phone{width:1420px;height:700px;border-radius:44px;border:10px solid #1d1d22;background:radial-gradient(120% 140% at 80% 100%,#5b5fa8 0%,#272a5c 38%,#0f1030 75%);position:relative;overflow:hidden}
+.phone .time{position:absolute;top:26px;left:40px;font-size:20px}
+.phone .dock{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:26px}
+.phone .dock i{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.18)}
+.phone .ic{position:absolute;display:flex;flex-direction:column;align-items:center;font-size:13px;gap:6px;color:#e8e8f4}
+.phone .ic i{width:62px;height:62px;border-radius:18px;background:rgba(255,255,255,.2)}
+.row{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;color:#c9c9d6;text-align:center;margin-top:8px}
+.w{background:#2f2f31;border-radius:30px;color:#fff}
+.wide{width:620px;height:250px;padding:16px 24px}
+.small{width:262px;height:250px;padding:18px 18px}
+.title{text-align:center;color:#c4c4c8;font-size:19px;margin-bottom:10px}
+.main{display:flex;align-items:center;justify-content:space-between}
+.team{display:flex;flex-direction:column;align-items:center;width:62px;font-size:19px;font-weight:600;color:#cfcfd4;gap:4px}
+.crest{width:46px;height:50px}
+.sc{display:flex;flex-direction:column}
+.sc.r{align-items:flex-end}
+.big{white-space:nowrap;font-size:46px;font-weight:700;letter-spacing:-.5px;line-height:1.05;font-variant-numeric:tabular-nums}
+.big.dim{color:#8e8e93;font-size:40px}.big.long{font-size:34px}
+.meta{white-space:nowrap;font-size:18px;color:#bdbdc2;margin-top:4px;display:flex;gap:6px;align-items:baseline}
+.meta small{font-size:13px;color:#9a9aa0}
+.bar{height:4px;width:130px;background:#4a4a4d;border-radius:2px;margin-top:8px;overflow:hidden}
+.bar b{display:block;height:100%;background:#f0483e}
+.pill{background:#2f8f2f;color:#e9ffe9;font-weight:700;font-size:15px;letter-spacing:.06em;padding:7px 14px;border-radius:14px;white-space:nowrap}
+.pill.amber{background:#a8741a}.pill.grey{background:#555}.pill.blue{background:#2d62c8}
+.div{height:1px;background:#4a4a4d;margin:12px 0}
+.bot{white-space:nowrap;display:flex;justify-content:space-between;align-items:flex-start;font-size:20px;color:#dcdce0}
+.bot b{font-weight:700;color:#fff}.bot small{font-size:14px;color:#9a9aa0;margin-left:5px}
+.balls{display:flex;gap:5px;margin-top:7px}
+.balls i{flex:none;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.b0{background:#555;width:10px!important;height:10px!important;margin:8px 6px 0 6px}
+.b1{background:#3a3a3d;color:#fff}.b4{background:#3b82f6}.b6{background:#3fc45a}.bw{background:#e5483f}.bx{background:#58d4e6;color:#063}
+.be{border:2px solid #5a5a5e}.cur{box-shadow:0 0 0 2px #3b82f6;margin-right:6px}
+.right{text-align:right}
+.bat{display:inline-block;transform:rotate(45deg);width:4px;height:17px;background:#aaa;border-radius:2px;margin-right:6px}
+/* small widget */
+.s-top{display:flex;justify-content:space-between;font-size:16px;font-weight:600;color:#cfcfd4}
+.s-top div{display:flex;align-items:center;gap:6px}.s-top .crest{width:30px;height:33px}
+.s-sc{display:flex;justify-content:space-between;margin-top:6px;position:relative}
+.s-sc .big{font-size:27px}.s-sc small{display:block;font-size:14px;color:#a0a0a6}
+.s-pill{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:9px;padding:3px 7px;border-radius:7px}
+.s-bot{display:flex;justify-content:space-between;font-size:16px;color:#dcdce0;margin-top:8px}
+.s-bot small{font-size:11px;color:#9a9aa0}
+.s-balls{display:flex;justify-content:center;gap:4px;margin-top:12px}.s-balls i{border-radius:50%;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;width:21px!important;height:21px!important;font-size:11px;margin:0!important}
+.note{font-size:13px;color:#8b8b98;margin-top:6px;max-width:1400px;line-height:1.5}
+.line{font-size:16px;color:#c4c4c8;text-align:center;margin-top:8px;line-height:1.35}
+.hl{font-size:22px;font-weight:600;text-align:center;margin-top:10px}
+.cdn{font-size:44px;font-weight:700;text-align:center;margin-top:8px}
+.shield{fill:#0b7a3b}
+</style></head><body>
+<h1>Cricket widget – design preview</h1>
+<div class="sub">Samsung Galaxy Z Fold 8 wide · Android 17 · Australia men's + BBL · <b style="color:#e5a23b">Placeholder crests</b> – real logos come from the data feed. Sample data only.</div>
+<div id="app"></div>
+<script>
+const AUS=`<svg class="crest" viewBox="0 0 46 50"><path d="M3 4h40v22c0 12-10 19-20 23C13 45 3 38 3 26z" fill="#0b7a3b" stroke="#f2c230" stroke-width="3"/><path d="M12 18l11-8 11 8-5 14h-12z" fill="#f2c230"/></svg>`;
+const ENG=`<svg class="crest" viewBox="0 0 46 50"><path d="M9 8l5 4 5-6 4 5 4-5 5 6 5-4-3 14H12z" fill="#e8e8ec"/><path d="M10 26h26l-2 12-11 8-11-8z" fill="#cfcfd6"/><path d="M14 30h18M15 35h16" stroke="#2f2f31" stroke-width="2"/></svg>`;
+const col=(c,f)=>`<svg class="crest" viewBox="0 0 46 50"><circle cx="23" cy="25" r="21" fill="${c}"/><text x="23" y="31" text-anchor="middle" font-size="17" font-weight="800" fill="${f||'#fff'}">${arguments[2]||''}</text></svg>`;
+const bbl=(c,t)=>`<svg class="crest" viewBox="0 0 46 50"><circle cx="23" cy="25" r="21" fill="${c}"/><text x="23" y="31" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${t}</text></svg>`;
+const IND=`<svg class="crest" viewBox="0 0 46 50"><circle cx="23" cy="25" r="21" fill="#1f5fd0"/><circle cx="23" cy="25" r="9" fill="none" stroke="#ff9933" stroke-width="3"/></svg>`;
+const ball=x=>{const m={'.':'b0','1':'b1','2':'b1','3':'b1','4':'b4','6':'b6','W':'bw','wd':'bx','nb':'bx'};return `<i class="${m[x]}">${x=='.'?'':x}</i>`};
+const over=(arr,total=6)=>{let h='';arr.forEach(b=>h+=ball(b));for(let i=arr.length;i<total;i++)h+='<i class="be"></i>';return h};
+function wide(o){return `<div class="w wide"><div class="title">${o.title}</div>
+<div class="main"><div class="team">${o.aL}<span>${o.a}</span></div>
+<div class="sc"><div class="big ${o.aDim?'dim':''} ${o.aLong?'long':''}">${o.aS}</div><div class="meta">${o.aM}</div>${o.aBar!=null?`<div class="bar"><b style="width:${o.aBar}%"></b></div>`:''}</div>
+<div class="pill ${o.pc||''}">${o.pill}</div>
+<div class="sc r"><div class="big ${o.bDim?'dim':''}">${o.bS}</div><div class="meta">${o.bM}</div>${o.bBar!=null?`<div class="bar"><b style="width:${o.bBar}%"></b></div>`:''}</div>
+<div class="team">${o.bL}<span>${o.b}</span></div></div>
+<div class="div"></div>${o.bottom}</div>`}
+const live={title:'England vs Australia, 1st T20I',a:'ENG',aL:ENG,aS:'187-9',aM:'20 <small>Ov</small> 9.3 <small>RR</small>',aBar:90,b:'AUS',bL:AUS,bS:'41-1',bM:'<span class="bat"></span><small>RR</small> 9.8 <small>Ov</small> 4.1',bBar:30,pill:'IN PLAY',
+bottom:`<div class="bot"><div>S Curran <b>0/4</b><div class="balls">${over(['wd','4','2','4','6','4','.'].slice(0,7))}</div></div><div class="right">M Marsh <b>16</b><small>11</small><br>S Harper <b>23</b><small>11</small></div></div>`};
+live.bottom=`<div class="bot"><div>S Curran <b>0/4</b><div class="balls"><i class="bx">wd</i><i class="b4">4</i><i class="b1">2</i><i class="b4">4</i><i class="b6">6</i><i class="b4">4</i><i class="b0"></i><i class="b4 cur">4</i><i class="be"></i><i class="be"></i><i class="be"></i><i class="be"></i><i class="be"></i></div></div><div class="right">M Marsh <b>16</b><small>11</small><br>S Harper <b>23</b><small>11</small></div></div>`;
+function small(o){return `<div class="w small"><div class="s-top"><div>${o.aL}${o.a}</div><div>${o.bat?'<span class="bat"></span>':''}${o.b}${o.bL}</div></div>
+<div class="s-sc"><div><span class="big">${o.aS}</span><small>${o.aM}</small></div><div class="pill s-pill ${o.pc||''}" style="top:34px">${o.pill}</div><div class="right"><span class="big">${o.bS}</span><small>${o.bM}</small></div></div>
+${o.mid}<div class="s-bot">${o.bot}</div></div>`}
+const sm={a:'ENG',aL:ENG.replace('crest','crest'),b:'AUS',bL:AUS,bat:1,aS:'187-9',aM:'20 Ov · 9.3',bS:'41-1',bM:'4.1 Ov · 9.8',pill:'IN PLAY',
+mid:`<div class="s-balls"><i class="b4 cur">4</i><i class="be"></i><i class="be"></i><i class="be"></i><i class="be"></i><i class="be"></i></div>`,
+bot:`<div>Curran<br><b>0/4</b></div><div class="right">Marsh <b>16</b> <small>11</small><br>Harper <b>23</b> <small>11</small></div>`};
+const test={title:'Australia vs England, 2nd Test · Day 3',a:'AUS',aL:AUS,aS:'412 &amp; 96-2',aLong:1,aM:'<small>Lead by</small> 118',aBar:null,b:'ENG',bL:ENG,bS:'390',bM:'<small>1st inns</small>',pill:'SESSION 2',pc:'blue',
+bottom:`<div class="bot"><div>M Starc <b>1/22</b><div class="meta"><small>Last 10 ov</small> 38-1 · RR 3.8</div></div><div class="right">U Khawaja <b>41</b><small>88</small><br>M Labuschagne <b>27</b><small>63</small></div></div>`};
+const chase={title:'Australia vs India, 3rd ODI',a:'IND',aL:IND,aS:'268-8',aM:'50 <small>Ov</small> 5.4 <small>RR</small>',b:'AUS',bL:AUS,bS:'174-3',bM:'<span class="bat"></span>32.1 <small>Ov</small>',aBar:100,bBar:64,pill:'IN PLAY',
+bottom:`<div class="bot"><div>J Bumrah <b>1/38</b><div class="meta"><small>Need</small> 95 <small>off</small> 107 <small>· RRR</small> 5.33</div></div><div class="right">T Head <b>88</b><small>71</small><br>M Marsh <b>34</b><small>29</small></div></div>`};
+const bblL={title:'Sydney Sixers vs Perth Scorchers · BBL|15',a:'SIX',aL:bbl('#e0409b','SIX'),aS:'168-5',aM:'20 <small>Ov</small> 8.4 <small>RR</small>',aBar:85,b:'SCO',bL:bbl('#f08a1c','SCO'),bS:'102-2',bM:'<span class="bat"></span>11.0 <small>Ov</small>',bBar:55,pill:'IN PLAY',
+bottom:`<div class="bot"><div>M Starc <b>0/19</b><div class="balls"><i class="b1">1</i><i class="b0"></i><i class="bw">W</i><i class="b4">4</i><i class="be"></i><i class="be"></i></div></div><div class="right">A Hales <b>47</b><small>29</small><br>L Livingstone <b>31</b><small>19</small></div></div>`};
+const up={title:'Australia vs India, 1st Test',a:'AUS',aL:AUS,aS:'–',aDim:1,aM:'',b:'IND',bL:IND,bS:'–',bDim:1,bM:'',pill:'IN 2h 14m',pc:'grey',
+bottom:`<div class="bot" style="justify-content:center;color:#c4c4c8;font-size:18px">Sat 26 Dec · 10:30 AM · Gabba, Brisbane</div>`};
+const res={title:'Australia vs England, 1st T20I',a:'ENG',aL:ENG,aS:'187-9',aM:'20 <small>Ov</small>',b:'AUS',bL:AUS,bS:'188-4',bM:'18.2 <small>Ov</small>',pill:'RESULT',pc:'amber',
+bottom:`<div class="bot" style="justify-content:center;font-size:20px"><b>Australia won by 6 wickets</b></div><div class="bot" style="justify-content:center;font-size:15px;color:#9a9aa0;margin-top:4px">Player of the match: T Head 88*</div>`};
+const smTest={a:'AUS',aL:AUS,b:'ENG',bL:ENG,bat:0,aS:'412 & 96',aM:'2 down',bS:'390',bM:'1st inns',pill:'DAY 3',pc:'blue',mid:'<div class="line" style="margin-top:14px">Lead by <b>118</b></div>',bot:`<div>Khawaja <b>41</b></div><div class="right">Labuschagne <b>27</b></div>`};
+const smRes={a:'ENG',aL:ENG,b:'AUS',bL:AUS,bat:0,aS:'187-9',aM:'20 Ov',bS:'188-4',bM:'18.2 Ov',pill:'RESULT',pc:'amber',mid:'<div class="hl" style="font-size:17px;margin-top:14px">Australia won<br>by 6 wickets</div>',bot:``};
+const smUp={a:'AUS',aL:AUS,b:'IND',bL:IND,bat:0,aS:'–',aM:'',bS:'–',bM:'',pill:'SOON',pc:'grey',mid:'<div class="cdn" style="font-size:34px;margin-top:14px">2h 14m</div>',bot:`<div style="width:100%;text-align:center;font-size:13px;color:#a0a0a6">1st Test · Gabba</div>`};
+document.getElementById('app').innerHTML=`
+<h2>On your home screen (inner display)</h2>
+<div class="phone"><div class="time">9:41</div>
+<div style="position:absolute;left:46px;top:70px">${wide(live)}<div class="cap">Wide widget · 4×2</div></div>
+<div style="position:absolute;left:46px;top:400px">${small(sm)}<div class="cap">Small widget · 2×2</div></div>
+<div style="position:absolute;left:340px;top:400px">${small(smTest)}<div class="cap">Small · Test match</div></div>
+<div style="position:absolute;left:634px;top:400px">${small(smRes)}</div>
+<div style="position:absolute;left:928px;top:400px">${small(smUp)}</div>
+<div style="position:absolute;left:720px;top:70px">${wide(bblL)}<div class="cap">Wide · BBL</div></div>
+</div>
+<h2>Wide widget – every state</h2>
+<div class="row">
+<div>${wide(live)}<div class="cap">T20I · live (matches your Cridget reference)</div></div>
+<div>${wide(chase)}<div class="cap">ODI · chase (need / balls left / required rate)</div></div>
+<div>${wide(test)}<div class="cap">Test · two innings, lead/trail, session</div></div>
+<div>${wide(bblL)}<div class="cap">BBL · live</div></div>
+<div>${wide(up)}<div class="cap">Upcoming · countdown + venue</div></div>
+<div>${wide(res)}<div class="cap">Finished · result + player of the match</div></div></div>
+<div class="note" style="margin-top:20px">Not shown: innings break, stumps, rain delay, and abandoned states – these reuse the pill + bottom row. Data sources are unofficial, so the this-over dots are the part I would confirm first.</div>`;
+</script></body></html>
