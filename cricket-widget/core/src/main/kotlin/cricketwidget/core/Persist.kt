@@ -70,4 +70,11 @@ object Persist {
         }
         MatchState(match, live, o.getLong("at"))
     }.getOrNull()
+
+    fun listToJson(l: List<MatchSummary>): String = JSONArray(l.map { JSONObject(toJson(MatchState(it, null, 0))) }).toString()
+
+    fun listFromJson(json: String): List<MatchSummary> = runCatching {
+        val a = JSONArray(json)
+        (0 until a.length()).mapNotNull { fromJson(a.getJSONObject(it).toString())?.match }
+    }.getOrDefault(emptyList())
 }

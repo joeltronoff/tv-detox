@@ -161,4 +161,44 @@ class CoreTest {
         assertEquals("412 & 96-2", Display.score(m, 23))
         assertEquals("390", Display.score(m, 25))
     }
+
+    @Test fun fullScorecardAndCommentary() {
+        val sc = Extras.fullScorecard(res("scorecard.json"))!!
+        assertTrue(sc.innings.isNotEmpty())
+        val last = sc.innings.last()
+        assertTrue(last.batters.any { it.out && it.dismissal.isNotBlank() })
+        assertTrue(last.bowlers.isNotEmpty())
+        assertEquals(4, last.fall.size)
+        assertEquals(6, last.extrasTotal)
+        val items = Extras.commentaryItems(res("comments.json"))
+        assertTrue(items.isNotEmpty())
+        assertTrue(items.any { it.text.isNotBlank() })
+    }
+
+    @Test fun standingsParse() {
+        val rows = Extras.standings(res("standings.json"))
+        assertEquals(8, rows.size)
+        assertEquals(1, rows.first().position)
+        assertTrue(rows.first().team.name.isNotBlank())
+        assertEquals(4691, Extras.competitionId(res("bbl_completed.json")))
+    }
+
+    @Test fun rankingsParse() {
+        val r = Extras.rankings(res("rankings_snippet.txt"))!!
+        assertEquals(1, r.test.first().rank)
+        assertTrue(r.test.size <= 12 && r.test.size >= 8)
+        assertTrue(r.t20.size >= r.odi.size)
+        assertTrue(r.test.any { it.name == "Australia" })
+        assertTrue(r.test.first().flagUrl.startsWith("https://static.cricbuzz.com"))
+    }
+
+    @Test fun lastAndNext() {
+        val all = Parse.fixtures(res("aus_upcoming.json"), NOW) + Parse.fixtures(res("aus_completed.json"), NOW)
+        val last = Selector.lastResult(all)!!
+        val next = Selector.nextUp(all)!!
+        assertEquals(Phase.COMPLETE, last.phase)
+        assertEquals(Phase.UPCOMING, next.phase)
+        val back = Persist.listFromJson(Persist.listToJson(listOf(last, next)))
+        assertEquals(listOf(last.fixtureId, next.fixtureId), back.map { it.fixtureId })
+    }
 }

@@ -28,6 +28,14 @@ object Selector {
         return upcoming.sortedWith(compareBy({ it.startMillis }, { ausFirst(it) })).firstOrNull() ?: completed.firstOrNull()
     }
 
+    /** Most recent finished relevant match. */
+    fun lastResult(candidates: List<MatchSummary>): MatchSummary? =
+        candidates.filter { isRelevant(it) && it.phase == Phase.COMPLETE }.maxByOrNull { it.startMillis }
+
+    /** Next relevant match that has not started. */
+    fun nextUp(candidates: List<MatchSummary>): MatchSummary? =
+        candidates.filter { isRelevant(it) && it.phase == Phase.UPCOMING }.sortedWith(compareBy({ it.startMillis }, { ausFirst(it) })).firstOrNull()
+
     private fun finishedRecently(m: MatchSummary, now: Long): Boolean {
         val finishedBy = if (m.format == Format.TEST && m.endMillis > 0) m.endMillis else m.startMillis + TimeUnit.HOURS.toMillis(9)
         return now - finishedBy < TimeUnit.HOURS.toMillis(20) && now >= m.startMillis
