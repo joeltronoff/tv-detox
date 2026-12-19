@@ -25,7 +25,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,8 +75,10 @@ fun Txt(
 @Composable
 fun Logo(url: String, code: String, size: Dp) {
     val ctx = LocalContext.current
-    val bmp by produceState<ImageBitmap?>(Logos.peek(url)?.asImageBitmap(), url) {
-        if (value == null) value = withContext(Dispatchers.IO) { Logos.byUrl(ctx, url)?.asImageBitmap() }
+    // State is keyed by url, so a reused row never keeps the previous team's image.
+    var bmp by remember(url) { mutableStateOf<ImageBitmap?>(Logos.peek(url)?.asImageBitmap()) }
+    LaunchedEffect(url) {
+        if (bmp == null) bmp = withContext(Dispatchers.IO) { Logos.byUrl(ctx, url)?.asImageBitmap() }
     }
     val b = bmp
     if (b != null) {
