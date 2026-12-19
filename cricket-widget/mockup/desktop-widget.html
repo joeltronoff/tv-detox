@@ -1,0 +1,91 @@
+<!doctype html><meta charset=utf-8><title>PC field widget – design preview</title>
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#0f1115;color:#e8e8ec;padding:34px 40px;width:1500px}
+h1{font-size:26px;font-weight:700}.sub{color:#9aa0aa;font-size:14px;margin:6px 0 24px}
+h2{font-size:12px;letter-spacing:.14em;color:#8b91a0;font-weight:700;margin:26px 0 12px}
+.row{display:flex;gap:22px}
+.stage{position:relative;width:440px;height:610px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #2a2d35}
+.bg1{background:radial-gradient(900px 600px at 20% 10%,#2c5aa0,#16264a 55%,#0b1020)}
+.bg2{background:linear-gradient(135deg,#f3efe6,#d9e3ee)}
+.bg3{background:#1e1f24}
+.fake{position:absolute;inset:0;padding:22px;font-size:12px;line-height:1.7;opacity:.85}
+.bg2 .fake{color:#3b3b3b}.bg3 .fake{color:#8e939c;font-family:monospace}
+.fake i{display:block;height:9px;border-radius:5px;background:currentColor;opacity:.18;margin:8px 0}
+.w{position:absolute;left:40px;top:34px;width:360px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.45)}
+.bg2 .w{color:#111;text-shadow:0 0 2px #fff,0 0 6px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.7)}
+.bg2 .ln{stroke:#111}.bg2 .fd{fill:#111}
+svg{display:block;overflow:visible}
+.ln{fill:none;stroke:#fff;stroke-width:1.6;opacity:.9;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9))}
+.ln.d{stroke-dasharray:4 5;opacity:.65}.ln.p{stroke-width:1.4;opacity:.95}
+.fd{fill:#fff;opacity:.8;filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
+.bat{fill:#ffb020;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.bowl{fill:#4da3ff;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.wk{fill:#fff;stroke:#ffb020;stroke-width:1.6}
+.trace{stroke:#3fc45a;stroke-width:2.2;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
+.lab{font-size:10.5px;font-weight:600;fill:currentColor}
+.hd{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:13px;letter-spacing:.03em;margin-bottom:2px}
+.hd small{font-weight:500;opacity:.85;font-size:11.5px}
+.sc{display:flex;justify-content:space-between;font-size:26px;font-weight:800;margin-top:10px}
+.sc span{font-size:12px;font-weight:500;opacity:.85;margin-left:6px}
+.line{font-size:12.5px;font-weight:500;margin-top:6px;display:flex;justify-content:space-between}
+.line b{font-weight:700}
+.chips{display:flex;gap:5px;margin-top:8px}
+.c{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#fff;text-shadow:none}
+.c4{background:#3b82f6}.c6{background:#3fc45a}.cw{background:#e5483f}.cx{background:#58d4e6;color:#053b44}.c1{background:#48484a}.c0{background:#2c2c2e}
+.note{width:380px;font-size:13px;line-height:1.6;color:#b8bcc6}.note b{color:#fff}
+.note li{margin:7px 0 7px 18px}
+.key span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+</style>
+<h1>Desktop field widget – design preview</h1>
+<div class=sub>Sample data (England v Australia, T20I). Fully transparent: only the field lines, dots and text are drawn. Shown over three different backgrounds.</div>
+
+<h2>1 · THE WIDGET OVER DIFFERENT DESKTOPS</h2>
+<div class=row id=stages></div>
+
+<h2>2 · WHAT IS REAL AND WHAT IS NOT</h2>
+<div class=row>
+<div class=note><b>Real, from the same feed as the phone app</b>
+<ul><li>Which two batters are in, and who is on strike</li><li>The current bowler and their figures</li><li>The last ball's shot: direction and distance (green line) and what it scored</li><li>Score, overs, run rate, chase target, this and last over</li></ul></div>
+<div class=note><b>Not available, so drawn as a template</b>
+<ul><li>The feed does <b>not</b> give where each fielder is standing, so the faint white fielders are a standard field for the situation (powerplay ring, spin, pace, Test), not the captain's actual field.</li><li>Batters and bowler dots sit at their ends of the pitch; the strike end swaps as the over goes on.</li></ul></div>
+<div class="note key"><b>Key</b><br><span style="background:#ffb020"></span>Batter (strike end larger)<br><span style="background:#4da3ff"></span>Bowler<br><span style="background:#fff;opacity:.8"></span>Fielder (template)<br><span style="background:#fff;box-shadow:0 0 0 2px #ffb020"></span>Wicketkeeper<br><span style="background:#3fc45a"></span>Last shot</div>
+</div>
+<script>
+function field(){
+  const cx=180,cy=170,R=150;
+  // fielders: [angle deg clockwise from bowler's end (up), radius frac]
+  const F=[[200,.95],[160,.95],[110,.9],[250,.92],[300,.85],[335,.9],[20,.8],[65,.5],[285,.5]];
+  const pt=(a,r)=>[cx+Math.sin(a*Math.PI/180)*R*r, cy-Math.cos(a*Math.PI/180)*R*r];
+  let s=`<svg width=360 height=330 viewBox="0 0 360 340">
+  <ellipse class=ln cx=${cx} cy=${cy} rx=${R} ry=${R} />
+  <ellipse class="ln d" cx=${cx} cy=${cy} rx=${R*.55} ry=${R*.55} />
+  <rect class="ln p" x=${cx-5} y=${cy-22} width=10 height=44 rx=1 />
+  <line class=ln x1=${cx-9} x2=${cx+9} y1=${cy-22} y2=${cy-22} /><line class=ln x1=${cx-9} x2=${cx+9} y1=${cy+22} y2=${cy+22} />`;
+  F.forEach(([a,r])=>{const [x,y]=pt(a,r);s+=`<circle class=fd cx=${x} cy=${y} r=4.2 />`});
+  // keeper
+  s+=`<circle class=wk cx=${cx} cy=${cy+36} r=4.4 />`;
+  // last shot trace: from striker, angle 224 (leg side), length 46%
+  const a=224,m=.62,[tx,ty]=[cx+Math.sin(a*Math.PI/180)*R*m, (cy+22)-Math.cos(a*Math.PI/180)*R*m];
+  s+=`<path class=trace d="M${cx} ${cy+22} L${tx} ${ty}"/><circle cx=${tx} cy=${ty} r=3 fill="#3fc45a"/>`;
+  // batters, bowler
+  s+=`<circle class=bat cx=${cx} cy=${cy+22} r=6.2 /><circle class=bat cx=${cx} cy=${cy-22} r=4.6 opacity=.9 />
+      <circle class=bowl cx=${cx+9} cy=${cy-46} r=6 />
+      <text class=lab x=${cx+16} y=${cy+27}>M Marsh *</text>
+      <text class=lab x=${cx+12} y=${cy-19}>S Harper</text>
+      <text class=lab x=${cx+19} y=${cy-43}>S Curran</text>
+      <text class=lab x=${tx-10} y=${ty+13} text-anchor=end opacity=.9>Worked · 1 run</text>
+  </svg>`;
+  return s;
+}
+function stats(){return `
+ <div class=hd>ENGLAND v AUSTRALIA · 1st T20I <small>IN PLAY</small></div>
+ <div class=sc><div>ENG 187-9 <span>20 ov</span></div></div>
+ <div class=sc style="margin-top:0"><div>AUS 41-1 <span>4.1 ov · RR 9.8</span></div></div>
+ <div class=line><span><b>M Marsh</b> 16 (11) · <b>S Harper</b> 23 (11)</span><span><b>S Curran</b> 0/4</span></div>
+ <div class=line><span>Need 147 off 96 · RRR 9.19</span></div>
+ <div class=chips><div class="c cx">wd</div><div class="c c4">4</div><div class="c c1">2</div><div class="c c4">4</div><div class="c c6">6</div><div class="c c4">4</div><div class="c c0">•</div><span style="width:8px"></span><div class="c c4">4</div></div>`}
+const fake={bg1:'',bg2:'<i style="width:80%"></i><i style="width:92%"></i><i style="width:60%"></i><i style="width:88%"></i><i style="width:70%"></i><i style="width:95%"></i><i style="width:50%"></i><i style="width:84%"></i>',bg3:'<div>function render(state) {</div><div>&nbsp;&nbsp;const rows = state.map(r =&gt;</div><div>&nbsp;&nbsp;&nbsp;&nbsp;draw(r));</div><div>&nbsp;&nbsp;return rows.join("\\n");</div><div>}</div><div>&nbsp;</div><div>// game on a second monitor</div><div>const x = fetch(url);</div>'};
+document.getElementById('stages').innerHTML=['bg1','bg2','bg3'].map(b=>`<div class="stage ${b}"><div class=fake>${fake[b]}</div><div class=w>${field()}${stats()}</div></div>`).join('');
+</script>
