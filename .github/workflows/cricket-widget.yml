@@ -1,0 +1,53 @@
+name: Cricket widget
+
+on:
+  push:
+    paths:
+      - "cricket-widget/**"
+      - ".github/workflows/cricket-widget.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cricket-widget
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Test and build
+        run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleRelease --no-daemon --console=plain
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cricket-widget-apk
+          path: cricket-widget/app/build/outputs/apk/release/*.apk
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cricket-widget-previews
+          path: cricket-widget/app/build/previews/*.png
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cricket-widget-test-reports
+          path: |
+            cricket-widget/core/build/reports/tests
+            cricket-widget/app/build/reports/tests
+          if-no-files-found: ignore

@@ -1,0 +1,74 @@
+package cricketwidget.core
+
+/**
+ * Fetches and combines data. [get] performs an HTTP GET and returns the body; it throws on failure.
+ * Source: cricket.com.au's public API (free, no key). It is unofficial, so every call is guarded.
+ */
+class CricketRepository(
+    private val get: (String) -> String,
+    private val now: () -> Long = { System.currentTimeMillis() },
+) {
+    data class Result(val state: MatchState?, val nextDelayMillis: Long)
+
+    fun ticker(): List<MatchSummary> = Parse.fixtures(get("$BASE/web/matchticker/fixtures"), now())
+
+    private fun query(path: String): List<MatchSummary> =
+        runCatching { Parse.fixtures(get("$BASE$path"), now()) }.getOrDefault(emptyList())
+
+    /** Everything that could be shown: the live ticker plus the next/last Australia and BBL fixtures. */
+    fun discover(): List<MatchSummary> {
+        val all = ArrayList<MatchSummary>()
+        runCatching { all += ticker() }
+        val common = "IsWomenMatch=false&IsInningInclude=true"
+        all += query("/web/fixtures/yearfilter?TeamId=${MatchSummary.AUSTRALIA_MEN_ID}&IsCompleted=false&Limit=3&$common")
+        all += query("/web/fixtures/yearfilter?TeamId=${MatchSummary.AUSTRALIA_MEN_ID}&IsCompleted=true&Limit=2&$common")
+        all += query("/web/fixtures/yearfilter?IsBigBash=true&IsCompleted=false&Limit=3&$common")
+        all += query("/web/fixtures/yearfilter?IsBigBash=true&IsCompleted=true&Limit=2&$common")
+        // Ticker entries are the freshest, and come first, so distinctBy keeps them.
+        return all.distinctBy { it.fixtureId }
+    }
+
+    fun refresh(prev: MatchState?, screenOn: Boolean = true): Result {
+        val t = now()
+        // Fast path while a match is being followed: only the cheap ticker is needed to re-find it.
+        var summary: MatchSummary? = null
+        if (prev != null && (prev.match.phase == Phase.LIVE || prev.match.phase == Phase.BREAK)) {
+            summary = runCatching { ticker() }.getOrNull()?.firstOrNull { it.fixtureId == prev.match.fixtureId }
+        }
+        if (summary == null) summary = Selector.pick(discover(), t)
+        if (summary == null) return Result(prev, Selector.nextDelayMillis(prev?.match, t, screenOn))
+
+        val live = if (summary.phase == Phase.LIVE) liveDetail(summary) ?: prev?.live?.takeIf { prev.match.fixtureId == summary.fixtureId } else null
+        val state = MatchState(summary, live, t)
+        return Result(state, Selector.nextDelayMillis(summary, t, screenOn))
+    }
+
+    fun liveDetail(m: MatchSummary): LiveDetail? {
+        val inningsNumber = m.currentInnings?.number ?: return null
+        val score = runCatching { Parse.scorecard(get("$BASE/web/views/scorecard?FixtureId=${m.fixtureId}")) }.getOrNull()
+        val comm = runCatching {
+            Parse.commentary(get("$BASE/web/views/comments?FixtureId=${m.fixtureId}&InningNumber=$inningsNumber&OverLimit=2"))
+        }.getOrNull()
+        if (score == null && comm == null) return null
+
+        val overs = comm?.overs.orEmpty()
+        val last = overs.lastOrNull()
+        val (prevOver, curOver) = when {
+            last == null -> null to emptyList()
+            last.legalBalls >= 6 -> last.balls to emptyList()
+            else -> overs.getOrNull(overs.size - 2)?.balls to last.balls
+        }
+        val bowlerId = comm?.lastBowlerId ?: score?.flaggedBowlerId
+        return LiveDetail(
+            battingTeamId = score?.battingTeamId ?: m.currentInnings!!.teamId,
+            batters = score?.batters.orEmpty(),
+            bowler = bowlerId?.let { score?.bowlers?.get(it) },
+            previousOver = prevOver,
+            currentOver = curOver,
+        )
+    }
+
+    companion object {
+        const val BASE = "https://apiv2.cricket.com.au"
+    }
+}
