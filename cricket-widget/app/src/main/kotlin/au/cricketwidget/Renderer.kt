@@ -249,6 +249,10 @@ object Renderer {
             if (left) {
                 items += Triple(overs, 18f, 400); items += Triple("Ov", 13f, 400)
                 if (rr.isNotEmpty()) { items += Triple(rr, 18f, 400); items += Triple("RR", 13f, 400) }
+                if (batting) {
+                    val total = items.sumOf { width(it.first, it.second, it.third).toDouble() }.toFloat() + 5f * (items.size - 1)
+                    bat(x + total + 14f, y - 6f, 17f)
+                }
                 parts(items, x, y, Paint.Align.LEFT)
             } else {
                 if (rr.isNotEmpty()) { items += Triple("RR", 13f, 400); items += Triple(rr, 18f, 400) }
@@ -353,11 +357,11 @@ object Renderer {
             fit(sub(m.home), pad, 94f, 13f, 400, TEXT_MUTED, Paint.Align.LEFT, colW, 9f)
             fit(sub(m.away), wd - pad, 94f, 13f, 400, TEXT_MUTED, Paint.Align.RIGHT, colW, 9f)
             val (pillText, pillColor) = pillSpec(m)
-            pill(pillText.take(12), wd / 2, 53f, pillColor, 9.5f, 17f)
+            pill(pillText.take(12), wd / 2, 114f, pillColor, 10f, 18f)
 
             val live = s.live
             if (m.phase == Phase.LIVE && live != null) {
-                chips(null, live.currentOver.takeLast(8), pad, 124f, 21f, wd - pad * 2, true)
+                chips(null, live.currentOver.takeLast(8), pad, 146f, 21f, wd - pad * 2, true)
                 val by = hd - 40f
                 val bw = (wd - pad * 2) * 0.46f
                 live.bowler?.let {
@@ -371,7 +375,7 @@ object Renderer {
                 }
             } else {
                 val txt = nonLiveText(m)
-                wrapped(txt, wd / 2, 112f, wd - pad * 2, if (m.phase == Phase.COMPLETE) 17f else 15f, if (m.phase == Phase.COMPLETE) 700 else 400, if (m.phase == Phase.COMPLETE) WHITE else TEXT_DIM, 5)
+                wrapped(txt, wd / 2, 134f, wd - pad * 2, if (m.phase == Phase.COMPLETE) 17f else 15f, if (m.phase == Phase.COMPLETE) 700 else 400, if (m.phase == Phase.COMPLETE) WHITE else TEXT_DIM, 4)
             }
         }
     }
