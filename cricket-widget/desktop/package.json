@@ -1,0 +1,24 @@
+{
+  "name": "cricket-field-widget",
+  "version": "0.1.0",
+  "description": "Transparent always-on-top birds-eye cricket field widget for Windows (live Australia men's and BBL matches).",
+  "main": "src/main.js",
+  "author": "cricket-widget",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/feed.test.js test/poller.test.js",
+    "dist": "electron-builder --win portable --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "au.cricketwidget.field",
+    "productName": "Cricket Field Widget",
+    "files": ["src/**/*", "assets/**/*", "package.json"],
+    "win": { "target": "portable", "icon": "assets/icon.png" },
+    "artifactName": "Cricket-Field-Widget-${version}.${ext}"
+  }
+}
