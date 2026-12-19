@@ -22,6 +22,19 @@ object Logos {
         return bmp
     }
 
+    fun peek(url: String): Bitmap? = mem[url]
+
+    /** Any image URL (team crest, national flag), cached on disk. Call from a background thread. */
+    fun byUrl(c: Context, url: String): Bitmap? {
+        if (url.isBlank()) return null
+        mem[url]?.let { return it }
+        val f = File(File(c.filesDir, "logos").apply { mkdirs() }, "u-${url.hashCode()}.img")
+        val bytes = if (f.exists()) f.readBytes() else runCatching { Http.bytes(url).also { f.writeBytes(it) } }.getOrNull() ?: return null
+        val bmp = decode(bytes) ?: return null
+        mem[url] = bmp
+        return bmp
+    }
+
     /** Call from a background thread. */
     fun prefetch(c: Context, teams: List<Team>) {
         for (t in teams) {

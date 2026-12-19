@@ -67,7 +67,9 @@ object WidgetUpdater {
             val bmp = Renderer.render(c, state, w, h, scale, kind, last = last, next = next) { team: Team -> Logos.get(c, team) }
             val views = RemoteViews(c.packageName, R.layout.widget_image)
             views.setImageViewBitmap(R.id.widget_image, bmp)
-            val open = PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+            val liveId = state?.match?.takeIf { it.phase == cricketwidget.core.Phase.LIVE || it.phase == cricketwidget.core.Phase.BREAK }?.fixtureId ?: 0
+            val intent = Intent(c, MainActivity::class.java).putExtra(MainActivity.EXTRA_FIXTURE, liveId)
+            val open = PendingIntent.getActivity(c, liveId, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             views.setOnClickPendingIntent(R.id.widget_image, open)
             m.updateAppWidget(id, views)
         }

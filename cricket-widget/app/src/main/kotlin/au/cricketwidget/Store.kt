@@ -23,6 +23,9 @@ object Store {
     fun last(c: Context): MatchSummary? = prefs(c).getString("lastResult", null)?.let(Persist::listFromJson)?.firstOrNull()
     fun next(c: Context): MatchSummary? = prefs(c).getString("nextUp", null)?.let(Persist::listFromJson)?.firstOrNull()
 
+    fun saveCatalog(c: Context, l: List<MatchSummary>) { prefs(c).edit().putString("catalog", Persist.listToJson(l)).apply() }
+    fun catalog(c: Context): List<MatchSummary>? = prefs(c).getString("catalog", null)?.let(Persist::listFromJson)?.takeIf { it.isNotEmpty() }
+
     fun setLastRun(c: Context, atMillis: Long, ok: Boolean, note: String) {
         prefs(c).edit().putLong("lastRun", atMillis).putBoolean("lastOk", ok).putString("note", note).apply()
     }
