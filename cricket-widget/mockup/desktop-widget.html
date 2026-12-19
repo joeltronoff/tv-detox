@@ -49,32 +49,32 @@ svg{display:block;overflow:visible}
 <div class=note><b>Real, from the same feed as the phone app</b>
 <ul><li>Which two batters are in, and who is on strike</li><li>The current bowler and their figures</li><li>The last ball's shot: direction and distance (green line) and what it scored</li><li>Score, overs, run rate, chase target, this and last over</li></ul></div>
 <div class=note><b>Not available, so drawn as a template</b>
-<ul><li>The feed does <b>not</b> give where each fielder is standing, so the faint white fielders are a standard field for the situation (spin, pace, Test), not the captain's actual field.</li><li>Batters and bowler dots sit at their ends of the pitch; the strike end swaps as the over goes on.</li></ul></div>
-<div class="note key"><b>Key</b><br><span style="background:#ffb020"></span>Batter (strike end larger)<br><span style="background:#4da3ff"></span>Bowler<br><span style="background:#fff;opacity:.8"></span>Fielder (template)<br><span style="background:#fff;box-shadow:0 0 0 2px #ffb020"></span>Wicketkeeper<br><span style="background:#3fc45a"></span>Last shot</div>
+<ul><li>The feed does <b>not</b> give where each fielder is standing, so the faint white fielders are a standard field for the situation (spin, pace, Test), not the captain's actual field.</li><li>Fixed orientation: the field never flips: the bowler always runs in from the south and the striker is always at the north end. When the strike changes, the two batter dots just swap places.</li></ul></div>
+<div class="note key"><b>Key</b><br><span style="background:#ffb020"></span>Batter (striker larger, north end)<br><span style="background:#4da3ff"></span>Bowler<br><span style="background:#fff;opacity:.8"></span>Fielder (template)<br><span style="background:#fff;box-shadow:0 0 0 2px #ffb020"></span>Wicketkeeper<br><span style="background:#3fc45a"></span>Last shot</div>
 </div>
 <script>
 function field(){
   const cx=180,cy=170,R=150;
   // fielders: [angle deg clockwise from bowler's end (up), radius frac]
   const F=[[200,.95],[160,.95],[110,.9],[250,.92],[300,.85],[335,.9],[20,.8],[65,.5],[285,.5]];
-  const pt=(a,r)=>[cx+Math.sin(a*Math.PI/180)*R*r, cy-Math.cos(a*Math.PI/180)*R*r];
+  const pt=(a,r)=>[cx+Math.sin(a*Math.PI/180)*R*r, cy+Math.cos(a*Math.PI/180)*R*r];
   let s=`<svg width=360 height=330 viewBox="0 0 360 340">
   <ellipse class=ln cx=${cx} cy=${cy} rx=${R} ry=${R} />
   <rect class="ln p" x=${cx-5} y=${cy-22} width=10 height=44 rx=1 />
   <line class=ln x1=${cx-9} x2=${cx+9} y1=${cy-22} y2=${cy-22} /><line class=ln x1=${cx-9} x2=${cx+9} y1=${cy+22} y2=${cy+22} />`;
   F.forEach(([a,r])=>{const [x,y]=pt(a,r);s+=`<circle class=fd cx=${x} cy=${y} r=4.2 />`});
   // keeper
-  s+=`<circle class=wk cx=${cx} cy=${cy+36} r=4.4 />`;
+  s+=`<circle class=wk cx=${cx} cy=${cy-36} r=4.4 />`;
   // last shot trace: from striker, angle 224 (leg side), length 46%
-  const a=224,m=.62,[tx,ty]=[cx+Math.sin(a*Math.PI/180)*R*m, (cy+22)-Math.cos(a*Math.PI/180)*R*m];
-  s+=`<path class=trace d="M${cx} ${cy+22} L${tx} ${ty}"/><circle cx=${tx} cy=${ty} r=3 fill="#3fc45a"/>`;
+  const a=224,m=.62,[tx,ty]=[cx+Math.sin(a*Math.PI/180)*R*m, (cy-22)+Math.cos(a*Math.PI/180)*R*m];
+  s+=`<path class=trace d="M${cx} ${cy-22} L${tx} ${ty}"/><circle cx=${tx} cy=${ty} r=3 fill="#3fc45a"/>`;
   // batters, bowler
-  s+=`<circle class=bat cx=${cx} cy=${cy+22} r=6.2 /><circle class=bat cx=${cx} cy=${cy-22} r=4.6 opacity=.9 />
-      <circle class=bowl cx=${cx+9} cy=${cy-46} r=6 />
-      <text class=lab x=${cx+16} y=${cy+27}>M Marsh *</text>
-      <text class=lab x=${cx+12} y=${cy-19}>S Harper</text>
-      <text class=lab x=${cx+19} y=${cy-43}>S Curran</text>
-      <text class=lab x=${tx-10} y=${ty+13} text-anchor=end opacity=.9>Worked · 1 run</text>
+  s+=`<circle class=bat cx=${cx} cy=${cy-22} r=6.2 /><circle class=bat cx=${cx} cy=${cy+22} r=4.6 opacity=.9 />
+      <circle class=bowl cx=${cx+9} cy=${cy+46} r=6 />
+      <text class=lab x=${cx+16} y=${cy-18}>M Marsh *</text>
+      <text class=lab x=${cx+12} y=${cy+26}>S Harper</text>
+      <text class=lab x=${cx+19} y=${cy+50}>S Curran</text>
+      <text class=lab x=${tx+10} y=${ty+4} opacity=.9>Worked · 1 run</text>
   </svg>`;
   return s;
 }
