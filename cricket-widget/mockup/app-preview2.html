@@ -48,7 +48,7 @@ td{padding:9px 4px;text-align:right}td:first-child{text-align:left}td .o{display
 .legend{font-size:16px;color:#c4c4c8;padding-top:10px;border-top:1px solid #2c2c30;margin-top:6px}
 .seg{display:flex;background:#1c1c1e;border-radius:26px;margin:6px 20px 10px;padding:10px 6px}.seg span{flex:1;text-align:center;font-size:24px;color:#8b8b98;font-weight:600}.seg .on{color:#fff}
 .fx{display:flex;align-items:center;justify-content:space-between;padding:14px 8px;border-top:1px solid #2c2c30}.fx:first-child{border-top:none}
-.fx .tm{width:120px;text-align:center;font-size:21px;font-weight:600}.fx .tm small{display:block;color:#6e6e76;font-size:15px;font-weight:500;margin-top:5px}
+.fx .tm{width:120px;text-align:center;font-size:21px;font-weight:600}.fx .tm small{display:block;color:#6e6e76;font-size:14px;font-weight:500;margin-top:5px}
 .fx .tc{display:flex;flex-direction:column;align-items:center;gap:6px;width:120px;font-size:17px;color:#a0a0a8;font-weight:500}
 .fx .s{font-size:25px;font-weight:700;width:96px;text-align:center;white-space:nowrap}.fx .s.d{color:#8b8b98}
 .ov{padding:14px 22px;border-top:1px solid #2c2c30;font-size:18px}
@@ -58,8 +58,20 @@ td{padding:9px 4px;text-align:right}td:first-child{text-align:left}td .o{display
 .hd2{display:flex;align-items:center;gap:12px;font-size:25px;color:#d0d0d6;margin:10px 34px 14px}
 .round{width:54px;height:54px;border-radius:50%;background:#2a2a2d;display:flex;align-items:center;justify-content:center;font-size:24px}
 .note{font-size:14px;color:#8b8b98;margin-top:30px;max-width:1600px;line-height:1.6}
+
+.glass{position:absolute;left:30px;right:30px;bottom:18px;height:74px;border-radius:40px;display:flex;align-items:center;justify-content:space-around;padding:0 10px;z-index:9;
+ background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.07));
+ backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
+ border:1px solid rgba(255,255,255,.28);
+ box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.06)}
+.glass .it{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:140px;height:58px;border-radius:32px;font-size:13px;font-weight:600;color:rgba(255,255,255,.72)}
+.glass .it.on{color:#fff;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.glass svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sw{display:flex;background:#1c1c1e;border-radius:28px;margin:6px 20px 12px;padding:5px}.sw span{flex:1;text-align:center;font-size:21px;font-weight:600;color:#8b8b98;padding:12px 0;border-radius:23px}.sw .on{background:#3a3a44;color:#fff}
+.fm{display:flex;gap:10px;margin:0 20px 12px}.fm span{font-size:19px;font-weight:600;padding:9px 20px;border-radius:22px;background:#1c1c1e;color:#a0a0a8}.fm .on{background:#17d0e0;color:#04323a}
+.rk td:first-child{white-space:nowrap}
 </style></head><body>
-<h1>Cricket app – design preview, round 3</h1>
+<h1>Cricket app – design preview, round 4</h1>
 <div class="sub">Styled after Cridget (cards, tags, chips) and Apple Sports (team-coloured score header, tabs, tables, Yesterday/Today/Upcoming). Sample data, placeholder crests.</div>
 <div class="grid">
 
@@ -141,22 +153,44 @@ td{padding:9px 4px;text-align:right}td:first-child{text-align:left}td .o{display
 <div class="fx"><div class="tc"><i class="crest g"></i>Australia</div><div class="s">226-4</div><div class="tm" style="color:#3fc45a">Day 3<small>77.3 ov</small></div><div class="s d">384</div><div class="tc"><i class="crest n"></i>NZ</div></div>
 <div class="fx"><div class="tc"><i class="crest th"></i>Thunder</div><div class="s d">–</div><div class="tm">7:15 PM<small>Sydney Showground</small></div><div class="s d">–</div><div class="tc"><i class="crest si"></i>Sixers</div></div></div>
 <div class="sech" style="font-size:21px;margin-top:20px">Yesterday</div>
-<div class="card" style="margin:0 16px;padding:6px 16px;background:#161618"><div class="fx"><div class="tc"><i class="crest st2"></i>Stars</div><div class="s">161-5</div><div class="tm">Final<small>Stars won by 5 wkts</small></div><div class="s d">160-8</div><div class="tc"><i class="crest ad"></i>Strikers</div></div></div>
+<div class="card" style="margin:0 16px;padding:6px 16px;background:#161618"><div class="fx"><div class="tc"><i class="crest st2"></i>Stars</div><div class="s">161-5</div><div class="tm">Final<small>Won by 5 wkts</small></div><div class="s d">160-8</div><div class="tc"><i class="crest ad"></i>Strikers</div></div></div>
 </div><div class="cap">Matches tab – Apple Sports Yesterday / Today / Upcoming list, covering Australia and BBL.</div></div>
 
-<!-- 6 LADDER -->
+<!-- 6 LADDER BBL -->
 <div><div class="ph"><div class="st" style="background:linear-gradient(#2a1a4a,#16102a)"><span>9:41</span><span>● ● ●</span></div>
-<div style="background:linear-gradient(#2a1a4a,#000);padding:6px 24px 12px"><div style="font-size:42px;font-weight:700">Ladder</div><div style="font-size:19px;color:#a8a0c8;margin-top:4px">KFC BBL|16</div></div>
-<div class="card" style="background:#161618;margin:10px 16px"><h3 style="text-align:center;font-size:23px;font-weight:600;margin-bottom:8px">Table</h3>
+<div style="background:linear-gradient(#2a1a4a,#000);padding:6px 24px 12px"><div style="font-size:42px;font-weight:700">Ladder</div></div>
+<div class="sw"><span class="on">BBL Ladder</span><span>ICC Rankings</span></div>
+<div class="card" style="background:#161618;margin:4px 16px"><h3 style="text-align:center;font-size:23px;font-weight:600;margin-bottom:8px">KFC BBL|16</h3>
 <table><tr><th>Team</th><th>P</th><th>W</th><th>L</th><th>NRR</th><th>PTS</th></tr>
 <tr><td><span style="color:#8b8b98;margin-right:12px">1</span><i class="crest st2" style="width:24px;height:26px;border-radius:7px;vertical-align:middle;margin-right:10px"></i>Stars ★</td><td>2</td><td>2</td><td>0</td><td>+1.12</td><td><b>8</b></td></tr>
 <tr><td><span style="color:#8b8b98;margin-right:12px">2</span><i class="crest" style="background:#e84d1a;width:24px;height:26px;border-radius:7px;vertical-align:middle;margin-right:10px"></i>Heat</td><td>2</td><td>1</td><td>1</td><td>+0.42</td><td><b>4</b></td></tr>
 <tr><td><span style="color:#8b8b98;margin-right:12px">3</span><i class="crest ad" style="width:24px;height:26px;border-radius:7px;vertical-align:middle;margin-right:10px"></i>Strikers</td><td>2</td><td>1</td><td>1</td><td>−0.08</td><td><b>4</b></td></tr>
 <tr><td><span style="color:#8b8b98;margin-right:12px">4</span><i class="crest th" style="width:24px;height:26px;border-radius:7px;vertical-align:middle;margin-right:10px"></i>Thunder</td><td>1</td><td>0</td><td>1</td><td>−0.90</td><td><b>0</b></td></tr></table></div>
-<div class="sech" style="font-size:21px">Settings</div>
-<div class="card" style="font-size:21px;padding:8px 24px"><div style="display:flex;justify-content:space-between;padding:16px 0">Australia men's matches<b class="cyan">On</b></div><div style="display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid #2c2c30">Big Bash League<b class="cyan">On</b></div><div style="display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid #2c2c30">Live updates (~20 s)<b class="cyan">Allowed</b></div></div>
-</div><div class="cap">Ladder and settings – Apple Sports table card.</div></div>
+</div><div class="cap">Ladder – tap "ICC Rankings" to switch. Settings now live behind the gear on Home only.</div></div>
 
+<!-- 7 ICC -->
+<div><div class="ph"><div class="st" style="background:linear-gradient(#2a1a4a,#16102a)"><span>9:41</span><span>● ● ●</span></div>
+<div style="background:linear-gradient(#2a1a4a,#000);padding:6px 24px 12px"><div style="font-size:42px;font-weight:700">Ladder</div></div>
+<div class="sw"><span>BBL Ladder</span><span class="on">ICC Rankings</span></div>
+<div class="fm"><span class="on">Test</span><span>ODI</span><span>T20I</span></div>
+<div class="card rk" style="background:#161618;margin:4px 16px"><h3 style="text-align:center;font-size:23px;font-weight:600;margin-bottom:8px">ICC Men's Test Team Rankings</h3>
+<table><tr><th>Team</th><th>Matches</th><th>Points</th><th>Rating</th></tr>
+<tr><td><span style="color:#8b8b98;margin-right:12px">1</span><i class="crest g" style="width:24px;height:26px;border-radius:7px;vertical-align:middle;margin-right:10px"></i>Australia</td><td>30</td><td>3,800</td><td><b>127</b></td></tr>
+<tr><td><span style="color:#8b8b98;margin-right:12px">2</span><i class="crest i" style="width:24px;height:26px;border-radius:7px;vertical-align:middle;margin-right:10px"></i>India</td><td>32</td><td>3,700</td><td><b>116</b></td></tr>
+<tr><td><span style="color:#8b8b98;margin-right:12px">3</span><i class="crest e" style="width:24px;height:26px;border-radius:7px;vertical-align:middle;margin-right:10px"></i>England</td><td>28</td><td>3,100</td><td><b>111</b></td></tr>
+<tr><td><span style="color:#8b8b98;margin-right:12px">4</span><i class="crest" style="background:#2da84a;width:24px;height:26px;border-radius:7px;vertical-align:middle;margin-right:10px"></i>South Africa</td><td>25</td><td>2,700</td><td><b>108</b></td></tr>
+<tr><td><span style="color:#8b8b98;margin-right:12px">5</span><i class="crest n" style="width:24px;height:26px;border-radius:7px;vertical-align:middle;margin-right:10px"></i>New Zealand</td><td>27</td><td>2,600</td><td><b>96</b></td></tr></table>
+<div style="font-size:14px;color:#6e6e76;margin-top:10px;text-align:center">Sample figures</div></div>
+</div><div class="cap">ICC men's team rankings – Test / ODI / T20I chips. The switch at the top moves between the BBL ladder and the rankings.</div></div>
 </div>
 <div class="note"><b>Widget:</b> the "last result + next match" widget stays as in round 2. <b>Tap behaviour:</b> tapping a live widget opens that match's page (screen 2); tapping the no-match widget opens Home. Everything uses the same free cricket.com.au feed; player photos, news and video are left out.</div>
-</body></html>
+<script>
+const ic={home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+ matches:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ ladder:'<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>'};
+const act=['home','home','home','home','matches','ladder','ladder'];
+document.querySelectorAll('.ph').forEach((p,i)=>{
+ const it=(k,l)=>`<div class="it ${act[i]==k?'on':''}">${ic[k]}<span>${l}</span></div>`;
+ p.insertAdjacentHTML('beforeend',`<div class="glass">${it('home','Home')}${it('matches','Matches')}${it('ladder','Ladder')}</div>`);
+});
+</script></body></html>
