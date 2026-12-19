@@ -34,7 +34,11 @@ class CricketRepository(
         var summary: MatchSummary? = null
         var all: List<MatchSummary>? = null
         if (prev != null && (prev.match.phase == Phase.LIVE || prev.match.phase == Phase.BREAK)) {
-            summary = runCatching { ticker() }.getOrNull()?.firstOrNull { it.fixtureId == prev.match.fixtureId }
+            // Re-pick from the ticker each time, so a different match going live (e.g. a BBL game while a
+            // Test sits at stumps) takes over instead of the widget sticking with the match it had.
+            summary = runCatching { ticker() }.getOrNull()
+                ?.let { Selector.pick(it, t) }
+                ?.takeIf { it.phase == Phase.LIVE || it.phase == Phase.BREAK }
         }
         if (summary == null) { all = discover(); summary = Selector.pick(all, t) }
         if (summary == null) return Result(prev, Selector.nextDelayMillis(prev?.match, t, screenOn))
