@@ -201,4 +201,18 @@ class CoreTest {
         val back = Persist.listFromJson(Persist.listToJson(listOf(last, next)))
         assertEquals(listOf(last.fixtureId, next.fixtureId), back.map { it.fixtureId })
     }
+
+    @Test
+    fun scoreViewEmphasisInPlayTest() {
+        fun inn(n: Int, t: Int, r: Int, w: Int) = Innings(n, t, r, w, "10.0", 3.0, false, false)
+        val base = MatchSummary(1, "t", "", Format.TEST, Phase.LIVE, "", "", 0L, 1L, "", Team(1, "AUS", "Australia", ""), Team(2, "NZ", "New Zealand", ""),
+            listOf(inn(1, 1, 363, 10), inn(2, 2, 384, 10), inn(3, 2, 44, 1)), 0, 4, false)
+        val st = MatchState(base, LiveDetail(2, emptyList(), null, null, emptyList()), 0L)
+        val nz = Display.scoreView(st, 2)
+        assertEquals("1st inns 384", nz.prior); assertEquals("44-1", nz.main); assertEquals(false, nz.demoted)
+        val au = Display.scoreView(st, 1)
+        assertEquals("363", au.main); assertEquals(true, au.demoted)
+        val t20 = MatchState(base.copy(format = Format.T20), st.live, 0L)
+        assertEquals("", Display.scoreView(t20, 2).prior)
+    }
 }

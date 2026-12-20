@@ -51,3 +51,12 @@ test('BBL beats nothing and Australia beats BBL when both live', () => {
   assert.strictEqual(feed.pick([mk(1, 'KFC BBL|16', 105, true), mk(3, 'x', 5, true)], Date.now()).Id, 1);
   assert.strictEqual(feed.pick([mk(3, 'x', 5, true)], Date.now()), null);
 });
+
+test('scoreView emphasises the batting side in a live Test', () => {
+  const { scoreView } = require('../src/feed');
+  const inns = [{ n: 1, team: 1, runs: 363, wkts: 10 }, { n: 2, team: 2, runs: 384, wkts: 10 }, { n: 3, team: 2, runs: 44, wkts: 1 }];
+  const nz = scoreView('TEST', 'LIVE', inns, 2, 2);
+  assert.deepStrictEqual(nz, { prior: '1st inns 384', main: '44-1', demoted: false });
+  assert.strictEqual(scoreView('TEST', 'LIVE', inns, 1, 2).demoted, true);
+  assert.strictEqual(scoreView('T20', 'LIVE', inns, 2, 2).prior, '');
+});

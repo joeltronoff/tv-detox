@@ -287,6 +287,14 @@ object Renderer {
 
         // ------------------------------------------------------------------ wide
 
+        /** Score block: optional small prior-innings line above, main score, or a smaller dim total when demoted. */
+        fun scoreBlock(v: Display.ScoreView, dim: Boolean, x: Float, y: Float, align: Paint.Align, avail: Float, big: Float, priorSz: Float, demotedSz: Float) {
+            val white = if (dim) 0xFF8E8E93.toInt() else WHITE
+            if (v.demoted) { fit(v.main, x, y, demotedSz, 600, 0xFF8E8E93.toInt(), align, avail, 12f); return }
+            if (v.prior.isNotBlank()) fit(v.prior, x, y - big * 0.9f, priorSz, 600, 0xFF8E8E93.toInt(), align, avail, 9f)
+            fit(v.main, x, y, big, 700, white, align, avail, 15f)
+        }
+
         fun wide(s: MatchState, wd: Float, hd: Float, hasSubtitle: Boolean) {
             val m = s.match
             val pad = 24f
@@ -309,10 +317,10 @@ object Renderer {
             val scoreY = top + 52f
             val metricY = scoreY + 28f
             val barY = metricY + 10f
-            val sH = Display.score(m, m.home.id); val sA = Display.score(m, m.away.id)
+            val vH = Display.scoreView(s, m.home.id); val vA = Display.scoreView(s, m.away.id)
             val dimH = m.inningsOf(m.home.id).isEmpty(); val dimA = m.inningsOf(m.away.id).isEmpty()
-            fit(sH, sx0, scoreY, 46f, 700, if (dimH) 0xFF8E8E93.toInt() else WHITE, Paint.Align.LEFT, availScore, 22f)
-            fit(sA, wd - sx0, scoreY, 46f, 700, if (dimA) 0xFF8E8E93.toInt() else WHITE, Paint.Align.RIGHT, availScore, 22f)
+            scoreBlock(vH, dimH, sx0, scoreY, Paint.Align.LEFT, availScore, 46f, 15f, 30f)
+            scoreBlock(vA, dimA, wd - sx0, scoreY, Paint.Align.RIGHT, availScore, 46f, 15f, 30f)
             pill(pillText, wd / 2, scoreY - 17f, pillColor, 15f, 30f)
             teamMetrics(s, m.home, true, sx0, metricY)
             teamMetrics(s, m.away, false, wd - sx0, metricY)
@@ -439,8 +447,8 @@ object Renderer {
             val colW = (wd - pad * 2 - 6f) / 2f
             val sy = 74f
             val dimH = m.inningsOf(m.home.id).isEmpty(); val dimA = m.inningsOf(m.away.id).isEmpty()
-            fit(Display.score(m, m.home.id), pad, sy, 27f, 700, if (dimH) 0xFF8E8E93.toInt() else WHITE, Paint.Align.LEFT, colW, 15f)
-            fit(Display.score(m, m.away.id), wd - pad, sy, 27f, 700, if (dimA) 0xFF8E8E93.toInt() else WHITE, Paint.Align.RIGHT, colW, 15f)
+            scoreBlock(Display.scoreView(s, m.home.id), dimH, pad, sy, Paint.Align.LEFT, colW, 27f, 12f, 19f)
+            scoreBlock(Display.scoreView(s, m.away.id), dimA, wd - pad, sy, Paint.Align.RIGHT, colW, 27f, 12f, 19f)
             fun sub(t: Team) = m.inningsOf(t.id).lastOrNull()?.let { "${it.oversText} Ov \u00B7 ${Display.runRate(m, t.id)}" }.orEmpty()
             fit(sub(m.home), pad, 94f, 13f, 400, TEXT_MUTED, Paint.Align.LEFT, colW, 9f)
             fit(sub(m.away), wd - pad, 94f, 13f, 400, TEXT_MUTED, Paint.Align.RIGHT, colW, 9f)

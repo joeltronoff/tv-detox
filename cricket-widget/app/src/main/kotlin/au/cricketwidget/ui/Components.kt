@@ -133,7 +133,9 @@ fun TeamRow(m: MatchSummary, t: Team) {
         }
         if (has) {
             Column(horizontalAlignment = Alignment.End) {
-                Txt(Display.score(m, t.id), 24, 700)
+                val v = Display.scoreView(m, t.id)
+                if (v.prior.isNotBlank()) Txt(v.prior, 12, 600, C.dim)
+                if (v.demoted) Txt(v.main, 17, 600, C.dim) else Txt(v.main, 24, 700)
                 val ov = Display.overs(m, t.id)
                 val rr = Display.runRate(m, t.id)
                 if (ov.isNotEmpty()) Txt((if (rr.isNotEmpty()) "RR $rr  " else "") + "Ov $ov", 12, 400, C.dim)

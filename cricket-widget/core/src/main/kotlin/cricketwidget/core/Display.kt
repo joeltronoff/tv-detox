@@ -23,6 +23,44 @@ object Display {
         }.joinToString(" & ")
     }
 
+    /**
+     * How a team's score is shown. [prior] is a small line of earlier innings ("1st inns 384"), [main] the score to
+     * show, [demoted] means the side is not batting in an in-play Test so its total is drawn smaller and dimmer.
+     */
+    data class ScoreView(val prior: String, val main: String, val demoted: Boolean)
+
+    private fun one(m: MatchSummary, inn: Innings, last: Boolean): String = when {
+        inn.wickets >= 10 && m.format == Format.TEST -> "${inn.runs}"
+        inn.declared && !last -> "${inn.runs}d"
+        inn.declared -> "${inn.runs}-${inn.wickets}d"
+        else -> "${inn.runs}-${inn.wickets}"
+    }
+
+    /**
+     * In an in-play Test with more than one innings played, the side batting now gets its current innings as the main
+     * score (earlier innings on a small line above) and the other side is demoted. Anything else is unchanged.
+     */
+    fun scoreView(s: MatchState, teamId: Int): ScoreView = scoreView(s.match, teamId, s.live?.battingTeamId)
+
+    /** Same, for list cards that have no live detail: the side with the newest innings is taken to be batting. */
+    fun scoreView(m: MatchSummary, teamId: Int): ScoreView = scoreView(m, teamId, m.currentInnings?.teamId)
+
+    fun scoreView(m: MatchSummary, teamId: Int, batting: Int?): ScoreView {
+        val plain = ScoreView("", score(m, teamId), false)
+        if (m.format != Format.TEST || m.phase != Phase.LIVE || batting == null || m.innings.size < 2) return plain
+        val mine = m.inningsOf(teamId)
+        if (mine.isEmpty()) return plain
+        if (teamId != batting) return ScoreView("", score(m, teamId), true)
+        val cur = mine.last()
+        val before = mine.dropLast(1)
+        val prior = when (before.size) {
+            0 -> ""
+            1 -> "1st inns " + one(m, before[0], false)
+            else -> before.joinToString(" & ") { one(m, it, false) }
+        }
+        return ScoreView(prior, one(m, cur, true), false)
+    }
+
     /** Overs text for the team's latest innings, or "". */
     fun overs(m: MatchSummary, teamId: Int): String = m.inningsOf(teamId).lastOrNull()?.oversText.orEmpty()
 

@@ -77,6 +77,25 @@ function scoreText(fmt, inns, teamId) {
   }).join(' & ');
 }
 
+function oneInnings(fmt, i, last) {
+  if (i.wkts >= 10 && fmt === 'TEST') return String(i.runs);
+  if (i.declared && !last) return `${i.runs}d`;
+  return `${i.runs}-${i.wkts}${i.declared ? 'd' : ''}`;
+}
+
+/** In an in-play Test with 2+ innings: the batting side's current innings is the main score, earlier ones a small
+ *  prior line, and the other side is demoted. Otherwise unchanged ({prior:'', main: full text, demoted:false}). */
+function scoreView(fmt, phase, inns, teamId, battingTeamId) {
+  const plain = { prior: '', main: scoreText(fmt, inns, teamId), demoted: false };
+  if (fmt !== 'TEST' || phase !== 'LIVE' || battingTeamId == null || inns.length < 2) return plain;
+  const mine = inns.filter((i) => i.team === teamId);
+  if (!mine.length) return plain;
+  if (teamId !== battingTeamId) return { prior: '', main: plain.main, demoted: true };
+  const before = mine.slice(0, -1);
+  const prior = before.length === 0 ? '' : before.length === 1 ? `1st inns ${oneInnings(fmt, before[0], false)}` : before.map((i) => oneInnings(fmt, i, false)).join(' & ');
+  return { prior, main: oneInnings(fmt, mine[mine.length - 1], true), demoted: false };
+}
+
 function chaseLine(fmt, totalOvers, inns, live) {
   if (fmt === 'TEST' || !live || inns.length !== 2) return null;
   const target = inns[0].runs + 1;
@@ -102,7 +121,8 @@ function matchOf(f, now = Date.now()) {
     sides: [home, away].map((t) => {
       const mine = inns.filter((i) => i.team === t.id);
       const last = mine[mine.length - 1];
-      return { code: t.code, score: scoreText(fmt, inns, t.id), overs: last ? last.overs : '', rr: last && oversToBalls(last.overs) ? last.rr.toFixed(1) : '', batting: !!cur && cur.team === t.id && phase === 'LIVE' };
+      const v = scoreView(fmt, phase, inns, t.id, cur ? cur.team : null);
+      return { code: t.code, score: v.main, prior: v.prior, demoted: v.demoted, overs: last ? last.overs : '', rr: last && oversToBalls(last.overs) ? last.rr.toFixed(1) : '', batting: !!cur && cur.team === t.id && phase === 'LIVE' };
     }),
     chase: chaseLine(fmt, totalOvers, inns, phase === 'LIVE'),
   };
@@ -186,4 +206,4 @@ function commentaryOf(json) {
   };
 }
 
-module.exports = { BASE, AUS_MEN, phaseOf, pick, nextUp, relevant, matchOf, scorecardOf, commentaryOf, ballOf, oversToBalls };
+module.exports = { scoreView, BASE, AUS_MEN, phaseOf, pick, nextUp, relevant, matchOf, scorecardOf, commentaryOf, ballOf, oversToBalls };

@@ -177,7 +177,9 @@ private fun HeaderTeam(m: MatchSummary, t: cricketwidget.core.Team) {
         Column(Modifier.weight(1f)) { Txt(t.name, 20, 700, maxLines = 1); Txt(t.code, 13, 500, C.soft) }
         if (m.inningsOf(t.id).isNotEmpty()) {
             Column(horizontalAlignment = Alignment.End) {
-                Txt(Display.score(m, t.id), 30, 800)
+                val v = Display.scoreView(m, t.id)
+                if (v.prior.isNotBlank()) Txt(v.prior, 13, 600, C.soft)
+                if (v.demoted) Txt(v.main, 20, 700, C.soft) else Txt(v.main, 30, 800)
                 val ov = Display.overs(m, t.id)
                 if (ov.isNotEmpty()) Txt("$ov ov", 13, 500, C.soft)
             }

@@ -85,7 +85,7 @@
       const when = n && n.startMillis ? new Date(n.startMillis).toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
       return `<div class="msg t">No match in play${n ? `<small>Next: ${esc(n.title)}${when ? '<br>' + esc(when) : ''}</small>` : '<small>Waiting for the next Australia or BBL match</small>'}</div>`;
     }
-    const sides = m.sides.map((x) => `<div class="sc t ${x.score === '\u2013' ? 'dim' : ''}">${esc(x.code)} ${esc(x.score)}<span>${x.overs ? esc(x.overs) + ' ov' : ''}${x.rr ? ' \u00B7 RR ' + esc(x.rr) : ''}${x.batting ? ' \u00B7 batting' : ''}</span></div>`).join('');
+    const sides = m.sides.map((x) => `<div class="sc t ${x.score === '\u2013' || x.demoted ? 'dim' : ''} ${x.demoted ? 'demoted' : ''}">${esc(x.code)} ${x.prior ? `<small class="pr">${esc(x.prior)}</small>` : ''}${esc(x.score)}<span>${x.overs ? esc(x.overs) + ' ov' : ''}${x.rr ? ' \u00B7 RR ' + esc(x.rr) : ''}${x.batting ? ' \u00B7 batting' : ''}</span></div>`).join('');
     let h = `<div class="hd t"><div>${esc(m.title)}</div><small>${esc(m.status)}</small></div>${sides}`;
     if (m.phase === 'LIVE') {
       const bt = state.batters.map((b) => `<b>${esc(b.name)}</b> ${b.runs} (${b.balls})${b.onStrike ? '*' : ''}`).join(' \u00B7 ');
